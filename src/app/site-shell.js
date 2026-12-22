@@ -24,6 +24,7 @@ const messages = {
     localeSaveFailed: "Could not save your language preference.",
     localeChanged: "Language changed.",
     dismissToast: "Dismiss notification",
+    build: "Build",
   },
   vi: {
     errorTitle: "Đã xảy ra lỗi",
@@ -32,6 +33,7 @@ const messages = {
     localeSaveFailed: "Không thể lưu tùy chọn ngôn ngữ.",
     localeChanged: "Đã đổi ngôn ngữ.",
     dismissToast: "Đóng thông báo",
+    build: "Bản dựng",
   },
 };
 
@@ -204,8 +206,9 @@ export default function SiteShell({ children, initialLocale }) {
               >
                 ·
               </span>
+              <span>{t.build}</span>
               <span className="font-medium text-foreground/80">
-                v{buildVersion}
+                {buildVersion}
               </span>
             </>
           ) : null}

@@ -49,16 +49,19 @@ const messages = {
 export default function RegisterClient() {
   const router = useRouter();
   const { locale } = useSiteLocale();
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [creatingAccount, setCreatingAccount] = useState(false);
+
   const registrationInProgress = useRef(false);
+
   const t = messages[locale];
 
   useEffect(() => {
     document.title = t.documentTitle;
-  }, [locale, t.documentTitle]);
+  }, [t.documentTitle]);
 
   function showError(description) {
     toast.add({
@@ -71,31 +74,41 @@ export default function RegisterClient() {
   async function register(event) {
     event.preventDefault();
 
+    // Prevent multiple submissions immediately.
     if (registrationInProgress.current) return;
 
+    const trimmedUsername = username.trim();
+
+    // Validate form.
     if (
-      !username.trim() ||
-      username.trim().length < 3 ||
+      !trimmedUsername ||
+      trimmedUsername.length < 3 ||
       password.length < 8 ||
       confirmPassword !== password
     ) {
-      if (confirmPassword !== password) showError(t.passwordMismatch);
+      if (confirmPassword !== password) {
+        showError(t.passwordMismatch);
+      }
       return;
     }
 
+    // Lock submission before starting the request.
     registrationInProgress.current = true;
     setCreatingAccount(true);
 
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
-          username: username.trim(),
+          username: trimmedUsername,
           password,
           confirmPassword,
         }),
       });
+
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
@@ -103,6 +116,7 @@ export default function RegisterClient() {
         return;
       }
 
+      // Registration successful.
       router.replace("/");
       router.refresh();
     } catch {
@@ -112,6 +126,11 @@ export default function RegisterClient() {
       setCreatingAccount(false);
     }
   }
+
+  const formInvalid =
+    username.trim().length < 3 ||
+    password.length < 8 ||
+    confirmPassword !== password;
 
   return (
     <main className="flex flex-1 items-center justify-center py-8 text-foreground sm:py-12">
@@ -124,6 +143,7 @@ export default function RegisterClient() {
             >
               <ImagePlus className="size-5" strokeWidth={1.7} />
             </span>
+
             <div className="mt-auto min-w-0">
               <h1
                 className="font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl"
@@ -131,11 +151,13 @@ export default function RegisterClient() {
               >
                 {t.registerHeading}
               </h1>
+
               <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
                 {t.registerDescription}
               </p>
             </div>
           </CardHeader>
+
           <CardContent className="flex items-center border-t border-white/8 px-6 py-7 sm:px-8 sm:py-9 md:border-l md:border-t-0">
             <form
               aria-busy={creatingAccount}
@@ -144,6 +166,7 @@ export default function RegisterClient() {
               className="grid w-full gap-4"
               onSubmit={register}
             >
+              {/* Username */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -151,6 +174,7 @@ export default function RegisterClient() {
                 >
                   {t.usernameLabel}
                 </label>
+
                 <Input
                   autoComplete="off"
                   className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
@@ -163,6 +187,8 @@ export default function RegisterClient() {
                   value={username}
                 />
               </div>
+
+              {/* Password */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -170,8 +196,9 @@ export default function RegisterClient() {
                 >
                   {t.passwordLabel}
                 </label>
+
                 <Input
-                  autoComplete="off"
+                  autoComplete="new-password"
                   className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={creatingAccount}
                   id="register-password"
@@ -182,6 +209,8 @@ export default function RegisterClient() {
                   value={password}
                 />
               </div>
+
+              {/* Confirm Password */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -189,8 +218,9 @@ export default function RegisterClient() {
                 >
                   {t.confirmPasswordLabel}
                 </label>
+
                 <Input
-                  autoComplete="off"
+                  autoComplete="new-password"
                   className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={creatingAccount}
                   id="register-confirm-password"
@@ -201,25 +231,29 @@ export default function RegisterClient() {
                   value={confirmPassword}
                 />
               </div>
+
+              {/* Submit Button */}
               <Button
+                aria-busy={creatingAccount}
                 className="w-full"
-                disabled={
-                  creatingAccount ||
-                  username.trim().length < 3 ||
-                  password.length < 8 ||
-                  confirmPassword !== password
-                }
+                disabled={creatingAccount || formInvalid}
                 size="lg"
                 type="submit"
               >
                 {creatingAccount ? (
-                  <LoaderCircle
-                    aria-hidden="true"
-                    className="size-4 animate-spin"
-                  />
-                ) : null}
-                {creatingAccount ? t.creatingAccount : t.createAccount}
+                  <>
+                    <LoaderCircle
+                      aria-hidden="true"
+                      className="size-4 animate-spin"
+                    />
+                    {t.creatingAccount}
+                  </>
+                ) : (
+                  t.createAccount
+                )}
               </Button>
+
+              {/* Login Link */}
               <p className="text-center text-xs text-muted-foreground">
                 {t.alreadyAccount}{" "}
                 <a

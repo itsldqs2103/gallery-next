@@ -51,6 +51,10 @@ export default function SiteShell({ children, initialLocale }) {
   const [hasChangedLocale, setHasChangedLocale] = useState(false);
   const t = messages[locale];
 
+  function preventSelectionAndDragging(event) {
+    event.preventDefault();
+  }
+
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -92,18 +96,21 @@ export default function SiteShell({ children, initialLocale }) {
   return (
     <LocaleContext.Provider value={{ hasChangedLocale, locale }}>
       <Toaster closeLabel={t.dismissToast} />
-      <div className="flex min-h-svh flex-col bg-background text-foreground">
+      <div
+        className="flex min-h-svh flex-col bg-background text-foreground"
+        onDragStart={preventSelectionAndDragging}
+        onSelectStart={preventSelectionAndDragging}
+      >
         <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
           <div className="flex items-center gap-2.5">
             <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
               <span className="block size-2.5 rounded-full border-2 border-current" />
             </span>
-            <span className="font-heading text-sm font-bold tracking-tight">GalleryNext</span>
+            <span className="font-heading text-sm font-bold tracking-tight">
+              GalleryNext
+            </span>
           </div>
-          <DropdownMenu
-            onOpenChange={setLocaleMenuOpen}
-            open={localeMenuOpen}
-          >
+          <DropdownMenu onOpenChange={setLocaleMenuOpen} open={localeMenuOpen}>
             <DropdownMenuTrigger
               render={
                 <Button
@@ -113,7 +120,10 @@ export default function SiteShell({ children, initialLocale }) {
                   type="button"
                   variant="outline"
                 >
-                  <span aria-hidden="true" className={`fi fi-${localeFlags[locale]}`} />
+                  <span
+                    aria-hidden="true"
+                    className={`fi fi-${localeFlags[locale]}`}
+                  />
                   {t.localeNames[locale]}
                   <ChevronDown
                     aria-hidden="true"
@@ -188,7 +198,10 @@ export default function SiteShell({ children, initialLocale }) {
           </a>
           {buildVersion ? (
             <>
-              <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
+              <span
+                aria-hidden="true"
+                className="mx-1 text-muted-foreground/50"
+              >
                 ·
               </span>
               <span className="font-medium text-foreground/80">

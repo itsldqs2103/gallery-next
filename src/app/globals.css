@@ -106,7 +106,7 @@
   }
 
   html {
-    @apply font-sans select-none;
+    @apply font-sans;
   }
 
   body {

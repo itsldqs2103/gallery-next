@@ -113,15 +113,21 @@ export default function RegisterClient() {
 
       if (!response.ok) {
         showError(data?.error || t.registerFailed);
+
+        // Allow another attempt after failure.
+        registrationInProgress.current = false;
+        setCreatingAccount(false);
         return;
       }
 
       // Registration successful.
+      // Keep the form disabled while navigating.
       router.replace("/");
       router.refresh();
     } catch {
       showError(t.registerFailed);
-    } finally {
+
+      // Allow another attempt after network failure.
       registrationInProgress.current = false;
       setCreatingAccount(false);
     }

@@ -8,7 +8,6 @@ import { useInView } from "react-intersection-observer";
 import { useSiteLocale } from "./site-shell";
 import {
   ChevronDown,
-  ImagePlus,
   Images,
   KeyRound,
   LoaderCircle,
@@ -657,18 +656,12 @@ export default function GalleryClient() {
               ease: "easeOut",
             }}
           >
-            <Card className="overflow-hidden rounded-[1.5rem] border border-white/8 bg-white/[0.035] shadow-[0_24px_80px_-48px_rgba(0,0,0,.95)] backdrop-blur-2xl">
-              <CardHeader className="flex flex-row items-center gap-3 space-y-0 px-5 pb-0 pt-5 sm:px-7 sm:pt-7">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
-                >
-                  <ImagePlus className="size-4.75" strokeWidth={1.7} />
-                </span>
+            <Card className="overflow-hidden rounded-3xl border border-white/10 bg-card shadow-[0_24px_80px_-48px_rgba(0,0,0,.95)]">
+              <CardHeader className="flex flex-row items-center gap-3 space-y-0 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
                   <h1
                     id="upload-heading"
-                    className="font-heading text-sm font-semibold"
+                    className="font-heading text-base font-semibold"
                   >
                     <LocaleText
                       animateLocale={hasChangedLocale}
@@ -681,7 +674,7 @@ export default function GalleryClient() {
                   </h1>
                   <p
                     id="image-url-description"
-                    className="mt-1 text-xs text-muted-foreground"
+                    className="mt-1.5 text-sm leading-5 text-muted-foreground"
                   >
                     <LocaleText
                       animateLocale={hasChangedLocale}
@@ -750,7 +743,8 @@ export default function GalleryClient() {
                   </DropdownMenu>
                 ) : null}
               </CardHeader>
-              <CardContent className="px-5 pb-5 pt-5 sm:px-7 sm:pb-7">
+
+              <CardContent className="px-5 pb-5 pt-2 sm:px-6 sm:pb-6">
                 {authLoading || !user ? (
                   <p className="text-sm text-muted-foreground" role="status">
                     {authLoading ? t.authChecking : t.loadFailed}
@@ -760,7 +754,7 @@ export default function GalleryClient() {
                     aria-busy={isSubmitting}
                     aria-label={t.uploadFormLabel}
                     autoComplete="off"
-                    className="flex flex-col items-center gap-2.5 sm:flex-row"
+                    className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
                     noValidate
                     onSubmit={addImage}
                   >
@@ -773,7 +767,6 @@ export default function GalleryClient() {
                         autoComplete="off"
                         autoFocus
                         disabled={isMutationBusy}
-                        className="h-12 rounded-full border-white/10 bg-black/20 px-5 text-sm placeholder:text-muted-foreground/60 focus-visible:border-primary/50 focus-visible:ring-primary/20"
                         id="image-url"
                         name="image-url"
                         onChange={(event) => setImageUrl(event.target.value)}
@@ -782,7 +775,9 @@ export default function GalleryClient() {
                         value={imageUrl}
                       />
                     </div>
+
                     <motion.div
+                      className="w-full sm:w-auto"
                       whileHover={
                         !isMutationBusy &&
                         isValidImageUrlFormat(imageUrl) &&
@@ -798,10 +793,10 @@ export default function GalleryClient() {
                       }}
                     >
                       <Button
+                        className="w-full sm:w-auto"
                         disabled={
                           isMutationBusy || !isValidImageUrlFormat(imageUrl)
                         }
-                        className="h-12 rounded-full px-5"
                         size="lg"
                         type="submit"
                       >

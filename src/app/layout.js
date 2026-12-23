@@ -14,6 +14,7 @@ const manRope = Manrope({
   weight: "variable",
   subsets: ["latin", "latin-ext", "vietnamese"],
 });
+
 export const metadata = {
   applicationName: "GalleryNext",
   title: "GalleryNext — Your image collection",

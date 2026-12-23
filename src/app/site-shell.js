@@ -105,15 +105,7 @@ export default function SiteShell({ children, initialLocale }) {
         className="flex min-h-svh flex-col select-none bg-background text-foreground"
         onDragStart={preventSelectionAndDragging}
       >
-        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
-              <span className="block size-2.5 rounded-full border-2 border-current" />
-            </span>
-            <span className="font-heading text-sm font-bold tracking-tight">
-              GalleryNext
-            </span>
-          </div>
+        <header className="mx-auto flex w-full max-w-7xl items-center justify-end px-5 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
           <DropdownMenu onOpenChange={setLocaleMenuOpen} open={localeMenuOpen}>
             <DropdownMenuTrigger
               render={

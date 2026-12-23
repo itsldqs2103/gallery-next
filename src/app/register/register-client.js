@@ -134,15 +134,8 @@ export default function RegisterClient() {
   return (
     <main className="flex flex-1 items-center justify-center py-8 text-foreground sm:py-12">
       <section aria-labelledby="register-heading" className="w-full max-w-4xl">
-        <Card className="mx-auto grid overflow-hidden rounded-[1.75rem] border border-white/8 bg-white/[0.035] shadow-[0_30px_100px_-50px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:grid-cols-2">
+        <Card className="mx-auto grid overflow-hidden rounded-[1.75rem] border-white/10 bg-card shadow-[0_30px_100px_-50px_rgba(0,0,0,0.95)] md:grid-cols-2">
           <CardHeader className="relative flex min-h-72 flex-col items-start gap-6 space-y-0 bg-transparent px-7 pb-8 pt-7 sm:px-9 sm:pb-10 sm:pt-9">
-            <span
-              aria-hidden="true"
-              className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary/15 bg-primary/10 text-primary shadow-inner"
-            >
-              <ImagePlus className="size-5" strokeWidth={1.7} />
-            </span>
-
             <div className="mt-auto min-w-0">
               <h1
                 className="font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl"
@@ -176,7 +169,6 @@ export default function RegisterClient() {
                 <Input
                   autoFocus
                   autoComplete="off"
-                  className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={creatingAccount}
                   id="register-username"
                   maxLength={64}
@@ -196,8 +188,7 @@ export default function RegisterClient() {
                 </label>
 
                 <Input
-                  autoComplete="new-password"
-                  className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
+                  autoComplete="off"
                   disabled={creatingAccount}
                   id="register-password"
                   minLength={8}
@@ -217,8 +208,7 @@ export default function RegisterClient() {
                 </label>
 
                 <Input
-                  autoComplete="new-password"
-                  className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
+                  autoComplete="off"
                   disabled={creatingAccount}
                   id="register-confirm-password"
                   minLength={8}

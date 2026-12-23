@@ -71,7 +71,10 @@ export default function LoginClient() {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: username.trim(), password }),
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
       });
 
       if (response.status === 401) {
@@ -79,6 +82,7 @@ export default function LoginClient() {
         setPassword("");
         return;
       }
+
       if (!response.ok) throw new Error("loginFailed");
 
       setUsername("");
@@ -95,14 +99,8 @@ export default function LoginClient() {
   return (
     <main className="flex flex-1 items-center justify-center py-8 text-foreground sm:py-12">
       <section aria-labelledby="login-heading" className="w-full max-w-4xl">
-        <Card className="mx-auto grid overflow-hidden rounded-[1.75rem] border border-white/8 bg-white/[0.035] shadow-[0_30px_100px_-50px_rgba(0,0,0,0.95)] backdrop-blur-2xl md:grid-cols-2">
+        <Card className="mx-auto grid overflow-hidden rounded-[1.75rem] border-white/10 bg-card shadow-[0_30px_100px_-50px_rgba(0,0,0,0.95)] md:grid-cols-2">
           <CardHeader className="relative flex min-h-72 flex-col items-start gap-6 space-y-0 bg-transparent px-7 pb-8 pt-7 sm:px-9 sm:pb-10 sm:pt-9">
-            <span
-              aria-hidden="true"
-              className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary/15 bg-primary/10 text-primary shadow-inner"
-            >
-              <ImagePlus className="size-5" strokeWidth={1.7} />
-            </span>
             <div className="mt-auto min-w-0">
               <h1
                 className="font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl"
@@ -115,12 +113,13 @@ export default function LoginClient() {
               </p>
             </div>
           </CardHeader>
+
           <CardContent className="flex items-center border-t border-white/8 px-6 py-7 sm:px-8 sm:py-9 md:border-l md:border-t-0">
             <form
               aria-busy={signingIn}
               aria-label={t.loginHeading}
               autoComplete="off"
-              className="grid w-full gap-4 sm:grid-cols-2 sm:items-end"
+              className="grid w-full gap-4"
               onSubmit={signIn}
             >
               <div className="grid gap-1.5">
@@ -133,7 +132,6 @@ export default function LoginClient() {
                 <Input
                   autoFocus
                   autoComplete="off"
-                  className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={signingIn}
                   id="login-username"
                   onChange={(event) => setUsername(event.target.value)}
@@ -141,6 +139,7 @@ export default function LoginClient() {
                   value={username}
                 />
               </div>
+
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -150,7 +149,6 @@ export default function LoginClient() {
                 </label>
                 <Input
                   autoComplete="off"
-                  className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={signingIn}
                   id="login-password"
                   onChange={(event) => setPassword(event.target.value)}
@@ -159,8 +157,9 @@ export default function LoginClient() {
                   value={password}
                 />
               </div>
+
               <Button
-                className="w-full sm:col-span-2"
+                className="w-full"
                 disabled={signingIn || !username.trim() || !password}
                 size="lg"
                 type="submit"
@@ -173,7 +172,8 @@ export default function LoginClient() {
                 ) : null}
                 {signingIn ? t.signingIn : t.signIn}
               </Button>
-              <p className="text-center text-xs text-muted-foreground sm:col-span-2">
+
+              <p className="text-center text-xs text-muted-foreground">
                 {t.noAccount}{" "}
                 <a
                   aria-disabled={signingIn}

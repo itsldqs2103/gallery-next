@@ -197,17 +197,6 @@ export default function SiteShell({ children, initialLocale }) {
           </span>
           <a
             className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            href="https://github.com/features/copilot"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Copilot
-          </a>
-          <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
-            ·
-          </span>
-          <a
-            className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             href="https://raw.githubusercontent.com/itsldqs2103/gallery-next/refs/heads/master/LICENSE"
             rel="noopener noreferrer"
             target="_blank"

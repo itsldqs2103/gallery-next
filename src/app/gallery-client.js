@@ -657,7 +657,7 @@ export default function GalleryClient() {
               ease: "easeOut",
             }}
           >
-            <Card className="overflow-hidden rounded-[1.5rem] border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018))] shadow-[0_24px_80px_-48px_rgba(0,0,0,.95)]">
+            <Card className="overflow-hidden rounded-[1.5rem] border border-white/8 bg-white/[0.035] shadow-[0_24px_80px_-48px_rgba(0,0,0,.95)] backdrop-blur-2xl">
               <CardHeader className="flex flex-row items-center gap-3 space-y-0 px-5 pb-0 pt-5 sm:px-7 sm:pt-7">
                 <span
                   aria-hidden="true"

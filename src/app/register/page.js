@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import RegisterClient from "./register-client";
+import Loading from "../loading";
 
 async function RegisterContent() {
   const user = await getAuthenticatedUser();
@@ -15,7 +16,7 @@ async function RegisterContent() {
 
 export default function RegisterPage() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<Loading />}>
       <RegisterContent />
     </Suspense>
   );

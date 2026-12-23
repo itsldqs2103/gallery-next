@@ -26,6 +26,7 @@ const messages = {
     createAccount: "Create an account",
     noAccount: "New to GalleryNext?",
     showPassword: "Show password",
+    rememberLogin: "Remember me",
   },
   vi: {
     documentTitle: "GalleryNext — Đăng nhập",
@@ -42,6 +43,7 @@ const messages = {
     createAccount: "Tạo tài khoản",
     noAccount: "Bạn mới dùng GalleryNext?",
     showPassword: "Hiển thị mật khẩu",
+    rememberLogin: "Ghi nhớ đăng nhập",
   },
 };
 
@@ -56,10 +58,13 @@ function showErrorToast(locale, message) {
 export default function LoginClient() {
   const router = useRouter();
   const { locale } = useSiteLocale();
+
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberLogin, setRememberLogin] = useState(false);
+
   const t = messages[locale];
 
   useEffect(() => {
@@ -80,6 +85,7 @@ export default function LoginClient() {
         body: JSON.stringify({
           username: username.trim(),
           password,
+          rememberLogin,
         }),
       });
 
@@ -138,9 +144,10 @@ export default function LoginClient() {
                 >
                   {t.usernameLabel}
                 </label>
+
                 <Input
                   autoFocus
-                  autoComplete="off"
+                  autoComplete="username"
                   disabled={signingIn}
                   id="login-username"
                   onChange={(event) => setUsername(event.target.value)}
@@ -158,7 +165,7 @@ export default function LoginClient() {
                 </label>
 
                 <Input
-                  autoComplete="off"
+                  autoComplete="current-password"
                   disabled={signingIn}
                   id="login-password"
                   onChange={(event) => setPassword(event.target.value)}
@@ -176,11 +183,30 @@ export default function LoginClient() {
                     }
                     disabled={signingIn}
                   />
+
                   <label
                     htmlFor="show-password"
                     className="cursor-pointer text-xs text-muted-foreground"
                   >
                     {t.showPassword}
+                  </label>
+                </div>
+
+                <div className="mt-1 flex items-center gap-2">
+                  <Checkbox
+                    id="remember-login"
+                    checked={rememberLogin}
+                    onCheckedChange={(checked) =>
+                      setRememberLogin(checked === true)
+                    }
+                    disabled={signingIn}
+                  />
+
+                  <label
+                    htmlFor="remember-login"
+                    className="cursor-pointer text-xs text-muted-foreground"
+                  >
+                    {t.rememberLogin}
                   </label>
                 </div>
               </div>
@@ -197,6 +223,7 @@ export default function LoginClient() {
                     className="size-4 animate-spin"
                   />
                 ) : null}
+
                 {signingIn ? t.signingIn : t.signIn}
               </Button>
 

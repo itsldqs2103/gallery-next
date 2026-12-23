@@ -705,7 +705,7 @@ export default function GalleryClient() {
                         </Button>
                       }
                     />
-                    <DropdownMenuContent align="end" className="min-w-52">
+                    <DropdownMenuContent align="end" className="min-w-48">
                       <DropdownMenuGroup>
                         <DropdownMenuLabel className="px-2 py-2 font-normal">
                           <SignedInLabel

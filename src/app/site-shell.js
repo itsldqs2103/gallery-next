@@ -130,7 +130,7 @@ export default function SiteShell({ children, initialLocale }) {
             />
             <DropdownMenuContent
               align="end"
-              className="min-w-52"
+              className="min-w-42"
               sideOffset={8}
             >
               <DropdownMenuGroup>

@@ -64,9 +64,11 @@ export default function LoginClient() {
 
   async function signIn(event) {
     event.preventDefault();
+
     if (!username.trim() || !password || signingIn) return;
 
     setSigningIn(true);
+
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
@@ -80,18 +82,21 @@ export default function LoginClient() {
       if (response.status === 401) {
         showErrorToast(locale, "invalidCredentials");
         setPassword("");
+        setSigningIn(false);
         return;
       }
 
-      if (!response.ok) throw new Error("loginFailed");
+      if (!response.ok) {
+        throw new Error("loginFailed");
+      }
 
       setUsername("");
       setPassword("");
+
       router.replace("/");
     } catch {
       showErrorToast(locale, "loginFailed");
       setPassword("");
-    } finally {
       setSigningIn(false);
     }
   }

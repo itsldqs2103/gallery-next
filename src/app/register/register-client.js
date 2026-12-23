@@ -74,12 +74,10 @@ export default function RegisterClient() {
   async function register(event) {
     event.preventDefault();
 
-    // Prevent multiple submissions immediately.
     if (registrationInProgress.current) return;
 
     const trimmedUsername = username.trim();
 
-    // Validate form.
     if (
       !trimmedUsername ||
       trimmedUsername.length < 3 ||
@@ -92,7 +90,6 @@ export default function RegisterClient() {
       return;
     }
 
-    // Lock submission before starting the request.
     registrationInProgress.current = true;
     setCreatingAccount(true);
 
@@ -114,20 +111,16 @@ export default function RegisterClient() {
       if (!response.ok) {
         showError(data?.error || t.registerFailed);
 
-        // Allow another attempt after failure.
         registrationInProgress.current = false;
         setCreatingAccount(false);
         return;
       }
 
-      // Registration successful.
-      // Keep the form disabled while navigating.
       router.replace("/");
       router.refresh();
     } catch {
       showError(t.registerFailed);
 
-      // Allow another attempt after network failure.
       registrationInProgress.current = false;
       setCreatingAccount(false);
     }
@@ -172,7 +165,6 @@ export default function RegisterClient() {
               className="grid w-full gap-4"
               onSubmit={register}
             >
-              {/* Username */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -194,7 +186,6 @@ export default function RegisterClient() {
                 />
               </div>
 
-              {/* Password */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -216,7 +207,6 @@ export default function RegisterClient() {
                 />
               </div>
 
-              {/* Confirm Password */}
               <div className="grid gap-1.5">
                 <label
                   className="text-xs font-medium text-foreground/80"
@@ -238,7 +228,6 @@ export default function RegisterClient() {
                 />
               </div>
 
-              {/* Submit Button */}
               <Button
                 aria-busy={creatingAccount}
                 className="w-full"
@@ -259,7 +248,6 @@ export default function RegisterClient() {
                 )}
               </Button>
 
-              {/* Login Link */}
               <p className="text-center text-xs text-muted-foreground">
                 {t.alreadyAccount}{" "}
                 <a

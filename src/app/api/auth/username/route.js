@@ -50,12 +50,10 @@ export async function POST(request) {
     );
   }
 
-  // Allow the user to keep their current username.
   if (username.toLowerCase() === user.username.toLowerCase()) {
     return Response.json({ user: { username: user.username } });
   }
 
-  // Check availability only when changing to a different username.
   if (await getUserByUsername(username)) {
     return Response.json(
       { error: "That username is already taken." },

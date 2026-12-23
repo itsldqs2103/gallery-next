@@ -16,13 +16,11 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_VERSION: buildVersion,
   },
-  /* config options here */
-  allowedDevOrigins: ["192.168.1.12"],
   experimental: {
-    agentFeedback: false,
+    agentFeedback: true,
   },
-  cacheComponents: false,
-  partialPrefetching: false,
+  cacheComponents: true,
+  partialPrefetching: true,
   reactCompiler: true,
 };
 

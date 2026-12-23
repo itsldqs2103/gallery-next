@@ -5,5 +5,9 @@ import { useSiteLocale } from "../app/site-shell";
 export default function Loading() {
   const { locale } = useSiteLocale();
 
-  return <div>{locale === "vi" ? "Đang tải..." : "Loading..."}</div>;
+  return (
+    <p className="text-sm text-muted-foreground" role="status">
+      {locale === "vi" ? "Đang tải..." : "Loading..."}
+    </p>
+  );
 }

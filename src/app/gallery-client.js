@@ -771,6 +771,7 @@ export default function GalleryClient() {
                       <Input
                         aria-describedby="image-url-description"
                         autoComplete="off"
+                        autoFocus
                         disabled={isMutationBusy}
                         className="h-12 rounded-full border-white/10 bg-black/20 px-5 text-sm placeholder:text-muted-foreground/60 focus-visible:border-primary/50 focus-visible:ring-primary/20"
                         id="image-url"

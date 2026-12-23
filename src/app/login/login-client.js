@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { useSiteLocale } from "../site-shell";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const messages = {
   en: {
@@ -24,6 +25,7 @@ const messages = {
     loginFailed: "Could not sign in. Please try again.",
     createAccount: "Create an account",
     noAccount: "New to GalleryNext?",
+    showPassword: "Show password",
   },
   vi: {
     documentTitle: "GalleryNext — Đăng nhập",
@@ -39,6 +41,7 @@ const messages = {
     loginFailed: "Không thể đăng nhập. Vui lòng thử lại.",
     createAccount: "Tạo tài khoản",
     noAccount: "Bạn mới dùng GalleryNext?",
+    showPassword: "Hiển thị mật khẩu",
   },
 };
 
@@ -56,6 +59,7 @@ export default function LoginClient() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [signingIn, setSigningIn] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const t = messages[locale];
 
   useEffect(() => {
@@ -152,15 +156,33 @@ export default function LoginClient() {
                 >
                   {t.passwordLabel}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={signingIn}
                   id="login-password"
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder={t.passwordLabel}
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                 />
+
+                <div className="mt-1 flex items-center gap-2">
+                  <Checkbox
+                    id="show-password"
+                    checked={showPassword}
+                    onCheckedChange={(checked) =>
+                      setShowPassword(checked === true)
+                    }
+                    disabled={signingIn}
+                  />
+                  <label
+                    htmlFor="show-password"
+                    className="cursor-pointer text-xs text-muted-foreground"
+                  >
+                    {t.showPassword}
+                  </label>
+                </div>
               </div>
 
               <Button

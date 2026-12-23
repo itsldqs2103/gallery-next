@@ -127,16 +127,8 @@
     cursor: pointer;
   }
 
-  html {
-    @apply font-sans;
-  }
-
   body {
     @apply min-h-screen bg-background text-foreground;
     margin: 0;
-  }
-
-  a {
-    color: inherit;
   }
 }

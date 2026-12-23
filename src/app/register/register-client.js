@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
 import { useSiteLocale } from "../site-shell";
@@ -20,6 +21,7 @@ const messages = {
     usernamePlaceholder: "Choose a username",
     passwordLabel: "Password",
     confirmPasswordLabel: "Confirm password",
+    showPassword: "Show passwords",
     createAccount: "Create account",
     creatingAccount: "Creating account...",
     passwordMismatch: "Passwords do not match.",
@@ -37,6 +39,7 @@ const messages = {
     usernamePlaceholder: "Chọn tên người dùng",
     passwordLabel: "Mật khẩu",
     confirmPasswordLabel: "Nhập lại mật khẩu",
+    showPassword: "Hiện mật khẩu",
     createAccount: "Tạo tài khoản",
     creatingAccount: "Đang tạo tài khoản...",
     passwordMismatch: "Mật khẩu nhập lại không khớp.",
@@ -53,6 +56,7 @@ export default function RegisterClient() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [creatingAccount, setCreatingAccount] = useState(false);
 
   const registrationInProgress = useRef(false);
@@ -194,7 +198,7 @@ export default function RegisterClient() {
                   minLength={8}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder={t.passwordLabel}
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                 />
               </div>
@@ -214,9 +218,26 @@ export default function RegisterClient() {
                   minLength={8}
                   onChange={(event) => setConfirmPassword(event.target.value)}
                   placeholder={t.confirmPasswordLabel}
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={confirmPassword}
                 />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="show-password"
+                  checked={showPassword}
+                  onCheckedChange={(checked) =>
+                    setShowPassword(checked === true)
+                  }
+                  disabled={creatingAccount}
+                />
+                <label
+                  htmlFor="show-password"
+                  className="cursor-pointer text-xs text-muted-foreground"
+                >
+                  {t.showPassword}
+                </label>
               </div>
 
               <Button

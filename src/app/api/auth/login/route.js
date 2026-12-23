@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 import { getUserByUsername } from "@/lib/gallery-db";
 import {
-  hashPassword,
   issueSession,
   sessionCookieName,
   sessionDurationSeconds,

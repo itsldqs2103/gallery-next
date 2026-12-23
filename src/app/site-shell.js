@@ -169,7 +169,7 @@ export default function SiteShell({ children, initialLocale }) {
         </div>
         <footer className="mx-auto mt-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-border/50 px-5 py-5 text-center text-xs text-muted-foreground sm:px-8">
           <span className="flex items-center gap-1">
-            <Copyright size={14} />
+            <Copyright size={12} />
             {moment().year()}
           </span>
           <a

@@ -695,7 +695,7 @@ export default function GalleryClient() {
                           type="button"
                           variant="outline"
                         >
-                          <span className="max-w-40 truncate">
+                          <span className="max-w-36 truncate">
                             {user.username}
                           </span>
                           <ChevronDown

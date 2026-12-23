@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` to your hosted database URL and auth token. The tables and indexes are created automatically when the database is first used. Existing data in `data/gallery.sqlite` is not copied to the hosted database automatically.
+The tables and indexes are created automatically when the database is first used. No manual database initialization is required.
 
 Open [http://localhost:3000](http://localhost:3000). The selected locale is saved in an HTTP-only cookie and read on the server before the gallery renders, avoiding a language flash on page load. Only supported locale codes are accepted, so no encryption key is needed.
 The selected locale is saved in an HTTP-only cookie and read on the server before the gallery renders, avoiding a language flash on page load. Only supported locale codes are accepted, so no encryption key is needed.

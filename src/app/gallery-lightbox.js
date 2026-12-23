@@ -57,7 +57,7 @@ function LightboxNavigationButton({ direction, label }) {
       />
 
       <TooltipContent
-        className="z-[999999]"
+        className="z-999999"
         positionerClassName="z-[999999]"
         side="bottom"
       >
@@ -89,7 +89,7 @@ function LightboxCloseButton({ label }) {
       />
 
       <TooltipContent
-        className="z-[999999]"
+        className="z-999999"
         positionerClassName="z-[999999]"
         side="bottom"
       >

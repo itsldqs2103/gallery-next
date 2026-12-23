@@ -1,13 +1,12 @@
 /** @type {import('next').NextConfig} */
-const buildDate = new Date();
-const padBuildPart = (value) => String(value).padStart(2, "0");
-const buildVersion = `${buildDate.getFullYear()}${padBuildPart(
-  buildDate.getMonth() + 1,
-)}${padBuildPart(buildDate.getDate())}.${padBuildPart(
-  buildDate.getHours(),
-)}${padBuildPart(buildDate.getMinutes())}${padBuildPart(
-  buildDate.getSeconds(),
-)}${String(buildDate.getMilliseconds()).padStart(3, "0")}`;
+const now = new Date();
+
+const pad = (value, length = 2) => String(value).padStart(length, "0");
+
+const buildVersion = [
+  `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`,
+  `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}${pad(now.getMilliseconds(), 3)}`,
+].join(".");
 
 const nextConfig = {
   env: {
@@ -16,10 +15,10 @@ const nextConfig = {
   /* config options here */
   allowedDevOrigins: ["192.168.1.12"],
   experimental: {
-    agentFeedback: true,
+    agentFeedback: false,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: false,
+  partialPrefetching: false,
   reactCompiler: true,
 };
 

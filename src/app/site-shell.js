@@ -210,7 +210,7 @@ export default function SiteShell({ children, initialLocale }) {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                {buildVersion?.slice(0, 7)}
+                {buildVersion}
               </a>
             </>
           ) : null}

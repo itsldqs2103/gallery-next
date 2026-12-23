@@ -1,16 +1,10 @@
 /** @type {import('next').NextConfig} */
-const response = await fetch(
-  `https://api.vercel.com/v6/deployments?projectId=${process.env.VERCEL_PROJECT_ID}&target=production&state=READY&limit=1`,
-  {
-    headers: {
-      Authorization: `Bearer ${process.env.VERCEL_TOKEN}`,
-    },
-  },
-);
 
-const data = await response.json();
-
-const buildVersion = data.deployments?.[0]?.meta?.githubCommitSha;
+const now = new Date();
+const buildVersion = now
+  .toLocaleString("sv-SE", { timeZone: "Asia/Ho_Chi_Minh" })
+  .replace(/[-: ]/g, "")
+  .replace(/^(\d{8})(\d{6})$/, "$1.$2");
 
 const nextConfig = {
   env: {

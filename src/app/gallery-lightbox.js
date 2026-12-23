@@ -11,12 +11,6 @@ import Lightbox, {
 
 import { Button } from "@/components/ui/button";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-
 function LightboxNavigationButton({ direction, label }) {
   const isPrevious = direction === "previous";
 
@@ -32,38 +26,24 @@ function LightboxNavigationButton({ direction, label }) {
     : "yarl__button yarl__navigation_next";
 
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            aria-label={label}
-            className={`${className} bg-transparent shadow-none hover:bg-transparent hover:text-white`}
-            disabled={disabled}
-            onBlur={onBlur}
-            onClick={() => (isPrevious ? prev() : next())}
-            onFocus={onFocus}
-            size="icon"
-            style={{ width: "auto", height: "auto" }}
-            type="button"
-            variant="ghost"
-          >
-            {isPrevious ? (
-              <PreviousIcon className="yarl__icon" />
-            ) : (
-              <NextIcon className="yarl__icon" />
-            )}
-          </Button>
-        }
-      />
-
-      <TooltipContent
-        className="z-999999"
-        positionerClassName="z-[999999]"
-        side="bottom"
-      >
-        {label}
-      </TooltipContent>
-    </Tooltip>
+    <Button
+      aria-label={label}
+      className={`${className} bg-transparent shadow-none hover:bg-transparent hover:text-white`}
+      disabled={disabled}
+      onBlur={onBlur}
+      onClick={() => (isPrevious ? prev() : next())}
+      onFocus={onFocus}
+      size="icon"
+      style={{ width: "auto", height: "auto" }}
+      type="button"
+      variant="ghost"
+    >
+      {isPrevious ? (
+        <PreviousIcon className="yarl__icon" />
+      ) : (
+        <NextIcon className="yarl__icon" />
+      )}
+    </Button>
   );
 }
 
@@ -71,31 +51,17 @@ function LightboxCloseButton({ label }) {
   const { close } = useController();
 
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            aria-label={label}
-            className="yarl__button bg-transparent p-2 shadow-none hover:bg-transparent hover:text-white"
-            onClick={close}
-            size="icon"
-            style={{ width: 48, height: 48, padding: 8 }}
-            type="button"
-            variant="ghost"
-          >
-            <CloseIcon className="yarl__icon" />
-          </Button>
-        }
-      />
-
-      <TooltipContent
-        className="z-999999"
-        positionerClassName="z-[999999]"
-        side="bottom"
-      >
-        {label}
-      </TooltipContent>
-    </Tooltip>
+    <Button
+      aria-label={label}
+      className="yarl__button bg-transparent p-2 shadow-none hover:bg-transparent hover:text-white"
+      onClick={close}
+      size="icon"
+      style={{ width: 48, height: 48, padding: 8 }}
+      type="button"
+      variant="ghost"
+    >
+      <CloseIcon className="yarl__icon" />
+    </Button>
   );
 }
 

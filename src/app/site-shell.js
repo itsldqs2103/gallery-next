@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast, Toaster } from "@/components/ui/toast";
+import moment from "moment";
 
 const localeFlags = { en: "us", vi: "vn" };
 const messages = {
@@ -162,7 +163,7 @@ export default function SiteShell({ children, initialLocale }) {
         <footer className="mx-auto mt-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-border/50 px-5 py-5 text-center text-xs text-muted-foreground sm:px-8">
           <span className="flex items-center gap-1">
             <Copyright size={12} />
-            {new Date().getFullYear()}
+            {moment().year()}
           </span>
           <a
             className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

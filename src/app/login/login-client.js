@@ -131,6 +131,7 @@ export default function LoginClient() {
                   {t.usernameLabel}
                 </label>
                 <Input
+                  autoFocus
                   autoComplete="off"
                   className="h-12 rounded-full border-white/10 bg-black/20 px-4 text-sm focus-visible:border-primary/50 focus-visible:ring-primary/20"
                   disabled={signingIn}

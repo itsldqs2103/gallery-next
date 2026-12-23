@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
 import LoginClient from "./login-client";
 
-export default async function LoginPage() {
+async function LoginContent() {
   const user = await getAuthenticatedUser();
 
   if (user) {
@@ -10,4 +11,12 @@ export default async function LoginPage() {
   }
 
   return <LoginClient />;
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <LoginContent />
+    </Suspense>
+  );
 }

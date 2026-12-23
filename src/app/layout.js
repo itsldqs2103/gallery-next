@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { Manrope } from "next/font/google";
 import { localeCookieName, parseLocale } from "@/lib/locale-cookie";
@@ -43,9 +44,8 @@ export const metadata = {
   },
 };
 
-export default async function RootLayout({ children }) {
+async function LocaleContent({ children }) {
   const cookieStore = await cookies();
-
   const locale = parseLocale(cookieStore.get(localeCookieName)?.value) ?? "en";
 
   return (
@@ -56,5 +56,13 @@ export default async function RootLayout({ children }) {
         </TooltipProvider>
       </body>
     </html>
+  );
+}
+
+export default function RootLayout({ children }) {
+  return (
+    <Suspense fallback={null}>
+      <LocaleContent>{children}</LocaleContent>
+    </Suspense>
   );
 }

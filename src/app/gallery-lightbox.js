@@ -55,9 +55,8 @@ function LightboxNavigationButton({ direction, label }) {
           </Button>
         }
       />
-      <TooltipContent className="z-100000" side="bottom">
-        {label}
-      </TooltipContent>
+
+      <TooltipContent positionerClassName="z-[10000]">{label}</TooltipContent>
     </Tooltip>
   );
 }
@@ -82,9 +81,8 @@ function LightboxCloseButton({ label }) {
           </Button>
         }
       />
-      <TooltipContent className="z-100000" side="bottom">
-        {label}
-      </TooltipContent>
+
+      <TooltipContent positionerClassName="z-[10000]">{label}</TooltipContent>
     </Tooltip>
   );
 }
@@ -120,13 +118,22 @@ export default function GalleryLightbox({
         buttonPrev: () => (
           <LightboxNavigationButton
             direction="previous"
+            key="lightbox-previous"
             label={labels.Previous}
           />
         ),
+
         buttonNext: () => (
-          <LightboxNavigationButton direction="next" label={labels.Next} />
+          <LightboxNavigationButton
+            direction="next"
+            key="lightbox-next"
+            label={labels.Next}
+          />
         ),
-        buttonClose: () => <LightboxCloseButton label={labels.Close} />,
+
+        buttonClose: () => (
+          <LightboxCloseButton key="lightbox-close" label={labels.Close} />
+        ),
       }}
       slides={slides}
     />

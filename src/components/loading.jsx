@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteLocale } from "./site-shell";
+import { useSiteLocale } from "../app/site-shell";
 
 export default function Loading() {
   const { locale } = useSiteLocale();

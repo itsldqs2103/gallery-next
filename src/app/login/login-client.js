@@ -147,7 +147,7 @@ export default function LoginClient() {
 
                 <Input
                   autoFocus
-                  autoComplete="username"
+                  autoComplete="off"
                   disabled={signingIn}
                   id="login-username"
                   onChange={(event) => setUsername(event.target.value)}
@@ -165,7 +165,7 @@ export default function LoginClient() {
                 </label>
 
                 <Input
-                  autoComplete="current-password"
+                  autoComplete="off"
                   disabled={signingIn}
                   id="login-password"
                   onChange={(event) => setPassword(event.target.value)}

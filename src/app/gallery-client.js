@@ -28,7 +28,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,7 +45,6 @@ import {
 import { toast } from "@/components/ui/toast";
 import { parseImageUrl } from "@/lib/image-url";
 
-const skeletonCount = 5;
 const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
   ssr: false,
 });
@@ -841,19 +839,16 @@ export default function GalleryClient() {
             {loading ? (
               <div
                 aria-label={t.loadingImages}
-                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                className="flex min-h-56 items-center justify-center"
                 role="status"
               >
-                <span className="sr-only">{t.loadingImages}</span>
-                {Array.from({ length: skeletonCount }, (_, index) => (
-                  <div
+                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <LoaderCircle
                     aria-hidden="true"
-                    className="overflow-hidden rounded-[1.25rem] border border-white/8 bg-card"
-                    key={index}
-                  >
-                    <Skeleton className="aspect-square w-full rounded-none" />
-                  </div>
-                ))}
+                    className="size-5 animate-spin text-primary"
+                  />
+                  <span>{t.loadingImages}</span>
+                </div>
               </div>
             ) : images.length === 0 ? (
               <div className="flex min-h-56 flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-white/10 bg-white/[0.018] px-6 text-center">

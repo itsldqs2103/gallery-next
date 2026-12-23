@@ -142,7 +142,7 @@ export default function RegisterClient() {
     <main className="flex flex-1 items-center justify-center py-8 text-foreground sm:py-12">
       <section aria-labelledby="register-heading" className="w-full max-w-4xl">
         <Card className="mx-auto grid overflow-hidden rounded-[1.75rem] border-white/10 bg-[#8B641C] text-white shadow-[0_30px_100px_-50px_rgba(0,0,0,0.95)] md:grid-cols-2">
-          <CardHeader className="relative flex min-h-72 flex-col items-start gap-6 space-y-0 bg-[radial-gradient(circle_at_top_left,rgba(255,190,72,.18),transparent_42%),linear-gradient(145deg,rgba(255,255,255,.055),transparent_65%)] px-7 pb-8 pt-7 sm:px-9 sm:pb-10 sm:pt-9">
+          <CardHeader className="flex items-center border-t border-white/15 bg-transparent px-6 py-7 sm:px-8 sm:py-9 md:border-l md:border-t-0">
             <span
               aria-hidden="true"
               className="grid size-12 shrink-0 place-items-center rounded-2xl border border-primary/15 bg-primary/10 text-primary shadow-inner"

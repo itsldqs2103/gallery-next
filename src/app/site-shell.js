@@ -26,6 +26,7 @@ const messages = {
     localeChanged: "Language changed.",
     dismissToast: "Dismiss notification",
     build: "Build",
+    license: "MIT License",
   },
   vi: {
     errorTitle: "Đã xảy ra lỗi",
@@ -35,6 +36,7 @@ const messages = {
     localeChanged: "Đã đổi ngôn ngữ.",
     dismissToast: "Đóng thông báo",
     build: "Bản dựng",
+    license: "Giấy phép MIT",
   },
 };
 
@@ -201,6 +203,17 @@ export default function SiteShell({ children, initialLocale }) {
             target="_blank"
           >
             Copilot
+          </a>
+          <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
+            ·
+          </span>
+          <a
+            className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            href="https://raw.githubusercontent.com/itsldqs2103/gallery-next/refs/heads/master/LICENSE"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {t.license}
           </a>
           {buildVersion ? (
             <>

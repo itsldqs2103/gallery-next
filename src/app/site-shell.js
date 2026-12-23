@@ -102,9 +102,8 @@ export default function SiteShell({ children, initialLocale }) {
     <LocaleContext.Provider value={{ hasChangedLocale, locale }}>
       <Toaster closeLabel={t.dismissToast} />
       <div
-        className="flex min-h-svh flex-col bg-background text-foreground"
+        className="flex min-h-svh flex-col select-none bg-background text-foreground"
         onDragStart={preventSelectionAndDragging}
-        onSelectStart={preventSelectionAndDragging}
       >
         <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-7">
           <div className="flex items-center gap-2.5">

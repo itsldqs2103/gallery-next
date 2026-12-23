@@ -204,9 +204,14 @@ export default function SiteShell({ children, initialLocale }) {
                 ·
               </span>
               <span>{t.build}</span>
-              <span className="font-medium text-foreground/80">
-                {buildVersion}
-              </span>
+              <a
+                className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                href={`https://github.com/itsldqs2103/gallery-next/commit/${buildVersion}`}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {buildVersion?.slice(0, 7)}
+              </a>
             </>
           ) : null}
         </footer>

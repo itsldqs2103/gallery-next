@@ -1,12 +1,16 @@
 /** @type {import('next').NextConfig} */
-const now = new Date();
+const response = await fetch(
+  `https://api.vercel.com/v6/deployments?projectId=${process.env.VERCEL_PROJECT_ID}&target=production&state=READY&limit=1`,
+  {
+    headers: {
+      Authorization: `Bearer ${process.env.VERCEL_TOKEN}`,
+    },
+  },
+);
 
-const pad = (value, length = 2) => String(value).padStart(length, "0");
+const data = await response.json();
 
-const buildVersion = [
-  `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`,
-  `${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}${pad(now.getMilliseconds(), 3)}`,
-].join(".");
+const buildVersion = data.deployments?.[0]?.meta?.githubCommitSha;
 
 const nextConfig = {
   env: {

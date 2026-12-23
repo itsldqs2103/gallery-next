@@ -925,40 +925,29 @@ export default function GalleryClient() {
                                   !reduceMotion ? { scale: 0.94 } : undefined
                                 }
                               >
-                                <Tooltip>
-                                  <TooltipTrigger
-                                    render={
-                                      <Button
-                                        aria-label={t.deleteImage(index + 1)}
-                                        aria-busy={
-                                          deletingId === image.image_id
-                                        }
-                                        disabled={isMutationBusy}
-                                        onClick={() =>
-                                          setDeleteDialogImageId(image.image_id)
-                                        }
-                                        size="icon"
-                                        type="button"
-                                        variant="secondary"
-                                      >
-                                        {deletingId === image.image_id ? (
-                                          <LoaderCircle
-                                            aria-hidden="true"
-                                            className="size-4 animate-spin text-destructive"
-                                          />
-                                        ) : (
-                                          <Trash2
-                                            aria-hidden="true"
-                                            className="size-4 text-destructive"
-                                          />
-                                        )}
-                                      </Button>
-                                    }
-                                  />
-                                  <TooltipContent>
-                                    {t.deleteImage(index + 1)}
-                                  </TooltipContent>
-                                </Tooltip>
+                                <Button
+                                  aria-label={t.deleteImage(index + 1)}
+                                  aria-busy={deletingId === image.image_id}
+                                  disabled={isMutationBusy}
+                                  onClick={() =>
+                                    setDeleteDialogImageId(image.image_id)
+                                  }
+                                  size="icon"
+                                  type="button"
+                                  variant="secondary"
+                                >
+                                  {deletingId === image.image_id ? (
+                                    <LoaderCircle
+                                      aria-hidden="true"
+                                      className="size-4 animate-spin text-destructive"
+                                    />
+                                  ) : (
+                                    <Trash2
+                                      aria-hidden="true"
+                                      className="size-4 text-destructive"
+                                    />
+                                  )}
+                                </Button>
                               </motion.div>
                             ) : null}
                           </div>

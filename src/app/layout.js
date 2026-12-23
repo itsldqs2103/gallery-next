@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { Manrope } from "next/font/google";
 import { localeCookieName, parseLocale } from "@/lib/locale-cookie";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import SiteShell from "./site-shell";
 import "./globals.css";
 import "yet-another-react-lightbox/styles.css";
@@ -51,9 +50,7 @@ async function LocaleContent({ children }) {
   return (
     <html lang={locale} className={`dark ${manRope.variable}`}>
       <body>
-        <TooltipProvider>
-          <SiteShell initialLocale={locale}>{children}</SiteShell>
-        </TooltipProvider>
+        <SiteShell initialLocale={locale}>{children}</SiteShell>
       </body>
     </html>
   );

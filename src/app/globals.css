@@ -124,11 +124,10 @@
 
   button:not(:disabled),
   [role="button"]:not(:disabled) {
-    cursor: pointer;
+    @apply cursor-pointer;
   }
 
   body {
-    @apply min-h-screen bg-background text-foreground;
-    margin: 0;
+    @apply min-h-screen bg-background text-foreground m-0;
   }
 }

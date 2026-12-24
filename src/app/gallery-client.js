@@ -281,7 +281,7 @@ function LocaleText({
   );
 }
 
-function LazyGalleryImage({ alt, reduceMotion, src }) {
+function LazyGalleryImage({ alt, onLoad, reduceMotion, src }) {
   const { ref, inView } = useInView({
     fallbackInView: true,
     rootMargin: "250px",
@@ -296,6 +296,7 @@ function LazyGalleryImage({ alt, reduceMotion, src }) {
           aria-label={alt}
           className="block h-full w-full object-cover"
           decoding="async"
+          onLoad={onLoad}
           src={src}
           transition={{ duration: 0.35, ease: "easeOut" }}
           whileHover={reduceMotion ? undefined : { scale: 1.04 }}
@@ -309,6 +310,7 @@ export default function GalleryClient() {
   const router = useRouter();
   const { hasChangedLocale, locale } = useSiteLocale();
   const [images, setImages] = useState([]);
+  const [loadedImageIds, setLoadedImageIds] = useState(() => new Set());
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -929,7 +931,10 @@ export default function GalleryClient() {
                                 <Button
                                   aria-label={t.deleteImage(index + 1)}
                                   aria-busy={deletingId === image.image_id}
-                                  disabled={isMutationBusy}
+                                  disabled={
+                                    isMutationBusy ||
+                                    !loadedImageIds.has(image.image_id)
+                                  }
                                   onClick={() =>
                                     setDeleteDialogImageId(image.image_id)
                                   }

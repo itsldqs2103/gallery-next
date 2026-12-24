@@ -124,30 +124,26 @@ export async function getImages(userId) {
   return result;
 }
 
-export async function addImage(file, ownerId) {
+export async function addImage(imageUrl, ownerId) {
   const imageId = randomUUID();
   const sql = await getReadyClient();
 
   await sql`
     INSERT INTO images (
       image_id,
-      image_data,
-      mime_type,
-      file_name,
+      image_url,
       owner_id
     )
     VALUES (
       ${imageId},
-      decode(${Buffer.from(file.buffer).toString("hex")}, 'hex'),
-      ${file.mimeType},
-      ${file.fileName},
+      ${imageUrl},
       ${ownerId}
     )
   `;
 
   return {
     image_id: imageId,
-    image_url: `/api/images/${imageId}/file`,
+    image_url: imageUrl,
   };
 }
 

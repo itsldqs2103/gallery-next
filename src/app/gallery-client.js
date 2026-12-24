@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/components/ui/toast";
 import { Spinner } from "@/components/ui/spinner";
+import { upload } from "@vercel/blob/client";
 
 const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
   ssr: false,
@@ -517,77 +518,43 @@ export default function GalleryClient() {
     }
   }
 
-  async function addImage(event) {
-    event.preventDefault();
-
-    if (isMutationBusy) return;
-
-    if (!selectedFile) {
-      showErrorToast(locale, "enterUrl");
-      return;
-    }
-
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-      "image/gif",
-      "image/avif",
-    ];
-
-    if (!allowedTypes.includes(selectedFile.type)) {
-      showErrorToast(locale, "httpOnly");
-      return;
-    }
-
-    if (selectedFile.size > 5 * 1024 * 1024) {
-      showErrorToast(locale, "urlTooLong");
-      return;
-    }
+  const addImage = async () => {
+    if (!selectedFile) return;
 
     setIsSubmitting(true);
-    setSaving(true);
 
     try {
-      const formData = new FormData();
-      formData.append("image", selectedFile);
+      const blob = await upload(selectedFile.name, selectedFile, {
+        access: "public",
+        handleUploadUrl: "/api/images/upload",
+      });
 
       const response = await fetch("/api/images", {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          image_url: blob.url,
+        }),
       });
 
-      const body = await response.json().catch(() => null);
+      const result = await response.json();
 
       if (!response.ok) {
-        showErrorToast(locale, body?.error || "addFailed");
-        return;
+        throw new Error(result.error || "Failed to save image");
       }
 
-      setImages((current) => [body.image, ...current]);
-
-      showSuccessToast(locale, "imageAdded");
-
+      setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
 
-      const fileInput = document.getElementById("image-file");
-
-      if (fileInput) {
-        fileInput.value = "";
-      }
-
-      try {
-        setImages(await fetchGalleryImages());
-      } catch {
-        showErrorToast(locale, "loadFailed");
-      }
-    } catch {
-      showErrorToast(locale, "addFailed");
+      toast.success(t("imageAdded"));
+    } catch (error) {
+      toast.error(error.message || t("uploadFailed"));
     } finally {
-      setSaving(false);
       setIsSubmitting(false);
     }
-  }
+  };
 
   async function deleteImage(imageId) {
     if (isMutationBusy) return;

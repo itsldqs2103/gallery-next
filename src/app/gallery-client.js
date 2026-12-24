@@ -310,6 +310,7 @@ export default function GalleryClient() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [selectedFile, setSelectedFile] = useState(null);
+  const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -561,6 +562,9 @@ export default function GalleryClient() {
 
       setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
 
       toast.add({ title: t.imageAdded, type: "success" });
     } catch (error) {
@@ -737,6 +741,7 @@ export default function GalleryClient() {
                       </label>
 
                       <Input
+                        ref={fileInputRef}
                         id="image-file"
                         name="image"
                         type="file"

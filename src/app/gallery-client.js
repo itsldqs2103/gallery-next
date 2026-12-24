@@ -47,6 +47,8 @@ import { toast } from "@/components/ui/toast";
 import { Spinner } from "@/components/ui/spinner";
 import { upload } from "@vercel/blob/client";
 
+const MAX_IMAGE_SIZE = 1 * 1024 * 1024;
+
 const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
   ssr: false,
 });
@@ -104,7 +106,7 @@ const messages = {
     imageUrlPlaceholder: "Choose an image file",
     uploadFormLabel: "Add an image from your device",
     enterUrl: "Please select an image file.",
-    urlTooLong: "Image file must be 5 MB or smaller.",
+    urlTooLong: "Image file must be 1 MB or smaller.",
     invalidUrl: "Please select a valid image file.",
     httpOnly: "Only JPEG, PNG, WEBP, GIF, and AVIF images are supported.",
     imageLoadFailed:
@@ -175,7 +177,7 @@ const messages = {
     imageUrlPlaceholder: "Chọn tệp hình ảnh",
     uploadFormLabel: "Thêm hình ảnh từ thiết bị",
     enterUrl: "Vui lòng chọn một tệp hình ảnh.",
-    urlTooLong: "Dung lượng hình ảnh không được vượt quá 5 MB.",
+    urlTooLong: "Dung lượng hình ảnh không được vượt quá 1 MB.",
     invalidUrl: "Vui lòng chọn một tệp hình ảnh hợp lệ.",
     httpOnly: "Chỉ hỗ trợ hình ảnh JPEG, PNG, WEBP, GIF và AVIF.",
     imageLoadFailed: "Tải hình ảnh thất bại. Vui lòng kiểm tra tệp và thử lại.",
@@ -532,6 +534,15 @@ export default function GalleryClient() {
 
     if (!selectedFile || isSubmitting) return;
 
+    if (selectedFile.size > MAX_IMAGE_SIZE) {
+      toast.add({
+        title: t.errorTitle,
+        description: t.urlTooLong,
+        type: "error",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -749,7 +760,18 @@ export default function GalleryClient() {
                         disabled={isMutationBusy}
                         aria-describedby="image-url-description"
                         onChange={(event) => {
-                          setSelectedFile(event.target.files?.[0] ?? null);
+                          const file = event.target.files?.[0] ?? null;
+                          if (file && file.size > MAX_IMAGE_SIZE) {
+                            setSelectedFile(null);
+                            event.target.value = "";
+                            toast.add({
+                              title: t.errorTitle,
+                              description: t.urlTooLong,
+                              type: "error",
+                            });
+                            return;
+                          }
+                          setSelectedFile(file);
                         }}
                         className="cursor-pointer"
                       />

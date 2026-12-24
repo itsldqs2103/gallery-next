@@ -281,7 +281,7 @@ function LocaleText({
   );
 }
 
-function LazyGalleryImage({ alt, onLoad, reduceMotion, src }) {
+function LazyGalleryImage({ alt, onLoad, onError, reduceMotion, src }) {
   const { ref, inView } = useInView({
     fallbackInView: true,
     rootMargin: "250px",
@@ -297,6 +297,7 @@ function LazyGalleryImage({ alt, onLoad, reduceMotion, src }) {
           className="block h-full w-full object-cover"
           decoding="async"
           onLoad={onLoad}
+          onError={onError}
           src={src}
           transition={{ duration: 0.35, ease: "easeOut" }}
           whileHover={reduceMotion ? undefined : { scale: 1.04 }}
@@ -915,9 +916,31 @@ export default function GalleryClient() {
                                 alt={t.imageAlt(index + 1)}
                                 reduceMotion={reduceMotion}
                                 src={image.image_url}
+                                onLoad={() => {
+                                  setLoadedImageIds((previous) => {
+                                    const next = new Set(previous);
+                                    next.add(
+                                      `${image.image_id}:${image.image_url}`,
+                                    );
+                                    return next;
+                                  });
+                                }}
+                                onError={() => {
+                                  setLoadedImageIds((previous) => {
+                                    const next = new Set(previous);
+                                    next.delete(
+                                      `${image.image_id}:${image.image_url}`,
+                                    );
+                                    return next;
+                                  });
+                                }}
                               />
                             </button>
-                            {user && image.can_delete ? (
+                            {user &&
+                            image.can_delete &&
+                            loadedImageIds.has(
+                              `${image.image_id}:${image.image_url}`,
+                            ) ? (
                               <motion.div
                                 className="absolute right-3 top-3 transition-all duration-200 ease-out sm:pointer-events-none sm:translate-y-1 sm:scale-95 sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:translate-y-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:translate-y-0 sm:group-focus-within:scale-100 sm:group-focus-within:opacity-100"
                                 transition={{ duration: 0.16 }}
@@ -931,10 +954,7 @@ export default function GalleryClient() {
                                 <Button
                                   aria-label={t.deleteImage(index + 1)}
                                   aria-busy={deletingId === image.image_id}
-                                  disabled={
-                                    isMutationBusy ||
-                                    !loadedImageIds.has(image.image_id)
-                                  }
+                                  disabled={isMutationBusy}
                                   onClick={() =>
                                     setDeleteDialogImageId(image.image_id)
                                   }

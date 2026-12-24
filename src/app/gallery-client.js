@@ -77,7 +77,7 @@ const messages = {
     documentTitle: "GalleryNext — Image gallery",
     uploadHeading: "Add an image",
     uploadDescription:
-      "Paste a direct image link. We’ll check it before saving.",
+      "Select an image file from your device. It will be uploaded to secure cloud storage.",
     signOut: "Sign out",
     changeUsername: "Change username",
     changePassword: "Change password",
@@ -99,15 +99,17 @@ const messages = {
     logoutFailed: "Could not sign out. Please try again.",
     logoutSuccess: "Signed out successfully.",
     authChecking: "Checking sign-in",
-    imageUrlLabel: "Image URL",
-    imageUrlPlaceholder: "Paste image URL here",
-    uploadFormLabel: "Add an image by URL",
-    enterUrl: "Enter an image URL.",
-    urlTooLong: "Use an image URL under 2048 characters.",
-    invalidUrl: "Enter a valid image URL.",
-    httpOnly: "Use an HTTP or HTTPS image URL.",
+
+    imageUrlLabel: "Image file",
+    imageUrlPlaceholder: "Choose an image file",
+    uploadFormLabel: "Add an image from your device",
+    enterUrl: "Please select an image file.",
+    urlTooLong: "Image file must be 5 MB or smaller.",
+    invalidUrl: "Please select a valid image file.",
+    httpOnly: "Only JPEG, PNG, WEBP, GIF, and AVIF images are supported.",
     imageLoadFailed:
-      "That URL could not be loaded as an image. Check the link and try again.",
+      "Image upload failed. Please check your file and try again.",
+
     loadFailed: "Could not load your images.",
     addFailed: "Could not add this image.",
     deleteFailed: "Could not delete this image.",
@@ -118,17 +120,19 @@ const messages = {
     cancelDelete: "Cancel",
     confirmDelete: "Delete",
     errorTitle: "Something went wrong",
-    imageAdded: "Image added",
+    imageAdded: "Image uploaded successfully.",
     imageDeleted: "Image deleted",
     galleryHeading: "Saved images",
     loadingImages: "Loading saved images...",
     emptyImages: "Your image grid is empty.",
-    checkingImage: "Checking image...",
-    savingImage: "Saving...",
-    addImage: "Add image",
+    checkingImage: "Uploading image...",
+    savingImage: "Uploading...",
+    addImage: "Upload image",
+
     deleteImage: (index) => `Delete image ${index}`,
     viewImage: (index) => `View image ${index}`,
     imageAlt: (index) => `Saved gallery image ${index}`,
+
     lightboxLabels: {
       Previous: "Previous image",
       Next: "Next image",
@@ -140,11 +144,12 @@ const messages = {
       "{index} of {total}": "{index} of {total}",
     },
   },
+
   vi: {
     documentTitle: "GalleryNext — Thư viện ảnh",
     uploadHeading: "Thêm hình ảnh",
     uploadDescription:
-      "Dán liên kết trực tiếp đến hình ảnh. Chúng tôi sẽ kiểm tra trước khi lưu.",
+      "Chọn tệp hình ảnh từ thiết bị của bạn để tải lên bộ nhớ đám mây.",
     signOut: "Đăng xuất",
     changeUsername: "Đổi tên người dùng",
     changePassword: "Đổi mật khẩu",
@@ -165,15 +170,16 @@ const messages = {
     logoutFailed: "Không thể đăng xuất. Vui lòng thử lại.",
     logoutSuccess: "Đăng xuất thành công.",
     authChecking: "Đang kiểm tra đăng nhập",
-    imageUrlLabel: "URL hình ảnh",
-    imageUrlPlaceholder: "Dán URL hình ảnh vào đây",
-    uploadFormLabel: "Thêm hình ảnh bằng URL",
-    enterUrl: "Vui lòng nhập URL hình ảnh.",
-    urlTooLong: "URL hình ảnh phải ngắn hơn 2048 ký tự.",
-    invalidUrl: "Vui lòng nhập URL hợp lệ.",
-    httpOnly: "URL hình ảnh phải bắt đầu bằng HTTP hoặc HTTPS.",
-    imageLoadFailed:
-      "Không thể tải hình ảnh từ URL này. Hãy kiểm tra liên kết và thử lại.",
+
+    imageUrlLabel: "Tệp hình ảnh",
+    imageUrlPlaceholder: "Chọn tệp hình ảnh",
+    uploadFormLabel: "Thêm hình ảnh từ thiết bị",
+    enterUrl: "Vui lòng chọn một tệp hình ảnh.",
+    urlTooLong: "Dung lượng hình ảnh không được vượt quá 5 MB.",
+    invalidUrl: "Vui lòng chọn một tệp hình ảnh hợp lệ.",
+    httpOnly: "Chỉ hỗ trợ hình ảnh JPEG, PNG, WEBP, GIF và AVIF.",
+    imageLoadFailed: "Tải hình ảnh thất bại. Vui lòng kiểm tra tệp và thử lại.",
+
     loadFailed: "Không thể tải hình ảnh.",
     addFailed: "Không thể thêm hình ảnh này.",
     deleteFailed: "Không thể xóa hình ảnh này.",
@@ -184,17 +190,19 @@ const messages = {
     cancelDelete: "Hủy",
     confirmDelete: "Xóa",
     errorTitle: "Đã xảy ra lỗi",
-    imageAdded: "Đã thêm hình ảnh",
+    imageAdded: "Đã tải hình ảnh lên thành công.",
     imageDeleted: "Đã xóa hình ảnh",
     galleryHeading: "Hình ảnh đã lưu",
     loadingImages: "Đang tải hình ảnh...",
-    emptyImages: "Lưới hình ảnh đang trống.",
-    checkingImage: "Đang kiểm tra hình ảnh...",
-    savingImage: "Đang lưu...",
-    addImage: "Thêm hình ảnh",
+    emptyImages: "Thư viện hình ảnh đang trống.",
+    checkingImage: "Đang tải hình ảnh lên...",
+    savingImage: "Đang tải lên...",
+    addImage: "Tải hình ảnh lên",
+
     deleteImage: (index) => `Xóa hình ảnh ${index}`,
     viewImage: (index) => `Xem hình ảnh ${index}`,
     imageAlt: (index) => `Hình ảnh đã lưu ${index}`,
+
     lightboxLabels: {
       Previous: "Hình ảnh trước",
       Next: "Hình ảnh tiếp theo",
@@ -554,10 +562,14 @@ export default function GalleryClient() {
       setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
 
-      toast.success(t("imageAdded"));
+      toast.add({ title: t.imageAdded, type: "success" });
     } catch (error) {
       console.error("Image upload error:", error);
-      toast.error(error.message || "Image upload failed");
+      toast.add({
+        title: t.errorTitle,
+        description: error.message || t.imageLoadFailed,
+        type: "error",
+      });
     } finally {
       setIsSubmitting(false);
     }

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import { del } from "@vercel/blob";
 import { connection } from "next/server";
 
 const globalForGallery = globalThis;
@@ -42,20 +43,20 @@ async function initializeDatabase(sql) {
   `;
 
   await sql`
-  CREATE TABLE IF NOT EXISTS images (
-    image_id TEXT PRIMARY KEY,
-    image_url TEXT,
-    image_data BYTEA,
-    mime_type TEXT,
-    file_name TEXT,
-    owner_id TEXT REFERENCES users(user_id) ON DELETE SET NULL
-  )
-`;
+    CREATE TABLE IF NOT EXISTS images (
+      image_id TEXT PRIMARY KEY,
+      image_url TEXT,
+      image_data BYTEA,
+      mime_type TEXT,
+      file_name TEXT,
+      owner_id TEXT REFERENCES users(user_id) ON DELETE SET NULL
+    )
+  `;
 
   await sql`
-  ALTER TABLE images
-  ALTER COLUMN image_url DROP NOT NULL
-`;
+    ALTER TABLE images
+    ALTER COLUMN image_url DROP NOT NULL
+  `;
 
   await sql`
     CREATE INDEX IF NOT EXISTS sessions_expires_at
@@ -126,6 +127,31 @@ export async function addImage(imageUrl, ownerId) {
 
 export async function deleteImage(imageId, ownerId) {
   const sql = await getReadyClient();
+
+  const images = await sql`
+    SELECT image_id, image_url
+    FROM images
+    WHERE image_id = ${imageId}
+      AND owner_id = ${ownerId}
+    LIMIT 1
+  `;
+
+  if (images.length === 0) {
+    return false;
+  }
+
+  const image = images[0];
+
+  if (image.image_url) {
+    const blobUrl = new URL(image.image_url);
+
+    if (
+      blobUrl.protocol === "https:" &&
+      blobUrl.hostname.endsWith(".blob.vercel-storage.com")
+    ) {
+      await del(image.image_url);
+    }
+  }
 
   const result = await sql`
     DELETE FROM images

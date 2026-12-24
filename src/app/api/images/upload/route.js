@@ -1,5 +1,6 @@
 import { handleUpload } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
+import { getAuthenticatedUser } from "@/lib/auth";
 
 export async function POST(request) {
   try {
@@ -10,7 +11,7 @@ export async function POST(request) {
       request,
 
       onBeforeGenerateToken: async () => {
-        const user = await getAuthenticatedUser(request);
+        const user = await getAuthenticatedUser();
 
         if (!user) {
           throw new Error("Unauthorized");
@@ -26,18 +27,17 @@ export async function POST(request) {
           ],
           maximumSizeInBytes: 5 * 1024 * 1024,
           addRandomSuffix: true,
-          tokenPayload: JSON.stringify({
-            ownerId: user.id,
-          }),
         };
       },
     });
 
     return NextResponse.json(jsonResponse);
   } catch (error) {
+    console.error("Vercel Blob upload error:", error);
+
     return NextResponse.json(
       { error: error.message || "Upload failed" },
-      { status: 400 },
+      { status: 500 },
     );
   }
 }

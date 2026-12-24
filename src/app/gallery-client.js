@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/components/ui/toast";
 import { parseImageUrl } from "@/lib/image-url";
+import { Spinner } from "@/components/ui/spinner";
 
 const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
   ssr: false,
@@ -745,9 +746,13 @@ export default function GalleryClient() {
 
               <CardContent className="px-5 pb-5 pt-2 sm:px-6 sm:pb-6">
                 {authLoading || !user ? (
-                  <p className="text-sm text-muted-foreground" role="status">
+                  <div
+                    className="flex items-center justify-start gap-1.5 text-sm text-foreground/50"
+                    role="status"
+                  >
+                    <Spinner />
                     {authLoading ? t.authChecking : t.loadFailed}
-                  </p>
+                  </div>
                 ) : (
                   <form
                     aria-busy={isSubmitting}

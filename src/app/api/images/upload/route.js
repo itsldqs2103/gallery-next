@@ -18,15 +18,8 @@ export async function POST(request) {
         }
 
         return {
-          allowedContentTypes: [
-            "image/jpeg",
-            "image/png",
-            "image/webp",
-            "image/gif",
-            "image/avif",
-          ],
-          maximumSizeInBytes: 5 * 1024 * 1024,
-          addRandomSuffix: true,
+          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
+          maximumSizeInBytes: 1 * 1024 * 1024,
         };
       },
     });

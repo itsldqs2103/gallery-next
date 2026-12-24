@@ -54,21 +54,6 @@ async function initializeDatabase(sql) {
 
   await sql`
   ALTER TABLE images
-  ADD COLUMN IF NOT EXISTS image_data BYTEA
-`;
-
-  await sql`
-  ALTER TABLE images
-  ADD COLUMN IF NOT EXISTS mime_type TEXT
-`;
-
-  await sql`
-  ALTER TABLE images
-  ADD COLUMN IF NOT EXISTS file_name TEXT
-`;
-
-  await sql`
-  ALTER TABLE images
   ALTER COLUMN image_url DROP NOT NULL
 `;
 
@@ -108,27 +93,21 @@ export async function cleanupExpiredSessions() {
 export async function getImages(userId) {
   const sql = await getReadyClient();
 
-  const result = await sql`
+  return await sql`
     SELECT
       image_id,
-      CASE
-        WHEN image_data IS NOT NULL
-          THEN '/api/images/' || image_id || '/file'
-        ELSE image_url
-      END AS image_url,
+      image_url,
       (owner_id = ${userId}) AS can_delete
     FROM images
     ORDER BY image_id DESC
   `;
-
-  return result;
 }
 
 export async function addImage(imageUrl, ownerId) {
   const imageId = randomUUID();
   const sql = await getReadyClient();
 
-  await sql`
+  const result = await sql`
     INSERT INTO images (
       image_id,
       image_url,
@@ -139,12 +118,10 @@ export async function addImage(imageUrl, ownerId) {
       ${imageUrl},
       ${ownerId}
     )
+    RETURNING image_id, image_url
   `;
 
-  return {
-    image_id: imageId,
-    image_url: imageUrl,
-  };
+  return result[0];
 }
 
 export async function deleteImage(imageId, ownerId) {

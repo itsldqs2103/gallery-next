@@ -42,12 +42,35 @@ async function initializeDatabase(sql) {
   `;
 
   await sql`
-    CREATE TABLE IF NOT EXISTS images (
-      image_id TEXT PRIMARY KEY,
-      image_url TEXT NOT NULL,
-      owner_id TEXT REFERENCES users(user_id) ON DELETE SET NULL
-    )
-  `;
+  CREATE TABLE IF NOT EXISTS images (
+    image_id TEXT PRIMARY KEY,
+    image_url TEXT,
+    image_data BYTEA,
+    mime_type TEXT,
+    file_name TEXT,
+    owner_id TEXT REFERENCES users(user_id) ON DELETE SET NULL
+  )
+`;
+
+  await sql`
+  ALTER TABLE images
+  ADD COLUMN IF NOT EXISTS image_data BYTEA
+`;
+
+  await sql`
+  ALTER TABLE images
+  ADD COLUMN IF NOT EXISTS mime_type TEXT
+`;
+
+  await sql`
+  ALTER TABLE images
+  ADD COLUMN IF NOT EXISTS file_name TEXT
+`;
+
+  await sql`
+  ALTER TABLE images
+  ALTER COLUMN image_url DROP NOT NULL
+`;
 
   await sql`
     CREATE INDEX IF NOT EXISTS sessions_expires_at
@@ -88,7 +111,11 @@ export async function getImages(userId) {
   const result = await sql`
     SELECT
       image_id,
-      image_url,
+      CASE
+        WHEN image_data IS NOT NULL
+          THEN '/api/images/' || image_id || '/file'
+        ELSE image_url
+      END AS image_url,
       (owner_id = ${userId}) AS can_delete
     FROM images
     ORDER BY image_id DESC
@@ -97,20 +124,31 @@ export async function getImages(userId) {
   return result;
 }
 
-export async function addImage(imageUrl, ownerId) {
-  const image = {
-    image_id: randomUUID(),
-    image_url: imageUrl,
-  };
-
+export async function addImage(file, ownerId) {
+  const imageId = randomUUID();
   const sql = await getReadyClient();
 
   await sql`
-    INSERT INTO images (image_id, image_url, owner_id)
-    VALUES (${image.image_id}, ${image.image_url}, ${ownerId})
+    INSERT INTO images (
+      image_id,
+      image_data,
+      mime_type,
+      file_name,
+      owner_id
+    )
+    VALUES (
+      ${imageId},
+      decode(${Buffer.from(file.buffer).toString("hex")}, 'hex'),
+      ${file.mimeType},
+      ${file.fileName},
+      ${ownerId}
+    )
   `;
 
-  return image;
+  return {
+    image_id: imageId,
+    image_url: `/api/images/${imageId}/file`,
+  };
 }
 
 export async function deleteImage(imageId, ownerId) {

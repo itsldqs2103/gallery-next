@@ -12,37 +12,59 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const user = await getAuthenticatedUser();
-  if (!user) {
-    return Response.json({ error: "Sign in to add images." }, { status: 401 });
-  }
-
-  let body;
   try {
-    body = await request.json();
-  } catch {
-    return Response.json(
-      { error: "Request body must be valid JSON." },
-      { status: 400 },
-    );
-  }
+    const user = await getAuthenticatedUser(request);
 
-  const imageUrl =
-    typeof body?.image_url === "string" ? body.image_url.trim() : "";
-  const parsedUrl = parseImageUrl(imageUrl);
-  if (!imageUrl || imageUrl.length > 2048) {
-    return Response.json(
-      { error: "Enter an image URL up to 2048 characters." },
-      { status: 400 },
-    );
-  }
-  if (!parsedUrl) {
-    return Response.json(
-      { error: "Enter a valid HTTP or HTTPS image URL." },
-      { status: 400 },
-    );
-  }
+    if (!user) {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
 
-  const image = await addImage(imageUrl, user.user_id);
-  return Response.json({ image: { ...image, can_delete: 1 } }, { status: 201 });
+    const formData = await request.formData();
+    const file = formData.get("image");
+
+    if (!file || typeof file.arrayBuffer !== "function") {
+      return Response.json(
+        { error: "Please select an image." },
+        { status: 400 },
+      );
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+      "image/avif",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      return Response.json(
+        { error: "Unsupported image format." },
+        { status: 400 },
+      );
+    }
+
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+    if (file.size === 0 || file.size > MAX_FILE_SIZE) {
+      return Response.json({ error: "Invalid image size." }, { status: 400 });
+    }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    const image = await addImage(
+      {
+        buffer,
+        mimeType: file.type,
+        fileName: file.name,
+      },
+      user.user_id,
+    );
+
+    return Response.json({ image }, { status: 201 });
+  } catch (error) {
+    console.error("Image upload failed:", error);
+
+    return Response.json({ error: "Could not upload image." }, { status: 500 });
+  }
 }

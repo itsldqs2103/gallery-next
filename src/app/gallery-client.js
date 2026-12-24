@@ -44,12 +44,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "@/components/ui/toast";
-import { parseImageUrl } from "@/lib/image-url";
 import { Spinner } from "@/components/ui/spinner";
 
 const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
   ssr: false,
 });
+
 async function fetchGalleryImages() {
   const response = await fetch("/api/images", { cache: "no-store" });
   if (!response.ok) throw new Error("loadFailed");
@@ -270,33 +270,6 @@ function LocaleText({
   );
 }
 
-function isValidImageUrlFormat(value) {
-  return parseImageUrl(value) !== null;
-}
-
-function checkImageUrl(url) {
-  return new Promise((resolve) => {
-    const image = new Image();
-    let completed = false;
-    const timeoutId = window.setTimeout(() => finish(false), 10000);
-
-    function finish(isImage) {
-      if (completed) return;
-      completed = true;
-      window.clearTimeout(timeoutId);
-      image.onload = null;
-      image.onerror = null;
-      if (!isImage) image.removeAttribute("src");
-      resolve(isImage);
-    }
-
-    image.onload = () =>
-      finish(image.naturalWidth > 0 && image.naturalHeight > 0);
-    image.onerror = () => finish(false);
-    image.src = url.href;
-  });
-}
-
 function LazyGalleryImage({ alt, reduceMotion, src }) {
   const { ref, inView } = useInView({
     fallbackInView: true,
@@ -327,10 +300,9 @@ export default function GalleryClient() {
   const [images, setImages] = useState([]);
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [imageUrl, setImageUrl] = useState("");
+  const [selectedFile, setSelectedFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [checkingUrl, setCheckingUrl] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const [deletingId, setDeletingId] = useState(null);
@@ -449,7 +421,7 @@ export default function GalleryClient() {
       if (!response.ok) throw new Error("logoutFailed");
       setUser(null);
       setImages([]);
-      setImageUrl("");
+      setSelectedFile(null);
       setDeleteDialogImageId(null);
       setLightboxIndex(-1);
       setUsernameDialogOpen(false);
@@ -547,60 +519,71 @@ export default function GalleryClient() {
 
   async function addImage(event) {
     event.preventDefault();
+
     if (isMutationBusy) return;
 
+    if (!selectedFile) {
+      showErrorToast(locale, "enterUrl");
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+      "image/avif",
+    ];
+
+    if (!allowedTypes.includes(selectedFile.type)) {
+      showErrorToast(locale, "httpOnly");
+      return;
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      showErrorToast(locale, "urlTooLong");
+      return;
+    }
+
     setIsSubmitting(true);
-    setCheckingUrl(true);
+    setSaving(true);
 
     try {
-      const normalizedUrl = imageUrl.trim();
-      if (!normalizedUrl) {
-        showErrorToast(locale, "enterUrl");
-        return;
-      }
-      const parsedUrl = parseImageUrl(normalizedUrl);
-      if (!parsedUrl) {
-        showErrorToast(
-          locale,
-          normalizedUrl.length > 2048 ? "urlTooLong" : "invalidUrl",
-        );
-        return;
-      }
+      const formData = new FormData();
+      formData.append("image", selectedFile);
 
-      const isImage = await checkImageUrl(parsedUrl);
-      if (!isImage) {
-        showErrorToast(locale, "imageLoadFailed");
-        return;
-      }
-
-      setCheckingUrl(false);
-      setSaving(true);
       const response = await fetch("/api/images", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image_url: normalizedUrl }),
+        body: formData,
       });
-      const body = await response.json();
+
+      const body = await response.json().catch(() => null);
+
       if (!response.ok) {
-        showErrorToast(
-          locale,
-          response.status === 400 ? "invalidUrl" : "addFailed",
-        );
+        showErrorToast(locale, body?.error || "addFailed");
         return;
       }
 
       setImages((current) => [body.image, ...current]);
+
       showSuccessToast(locale, "imageAdded");
+
+      setSelectedFile(null);
+
+      const fileInput = document.getElementById("image-file");
+
+      if (fileInput) {
+        fileInput.value = "";
+      }
+
       try {
         setImages(await fetchGalleryImages());
       } catch {
         showErrorToast(locale, "loadFailed");
       }
-      setImageUrl("");
     } catch {
       showErrorToast(locale, "addFailed");
     } finally {
-      setCheckingUrl(false);
       setSaving(false);
       setIsSubmitting(false);
     }
@@ -763,29 +746,34 @@ export default function GalleryClient() {
                     onSubmit={addImage}
                   >
                     <div className="min-w-0 w-full flex-1 sm:w-auto">
-                      <label className="sr-only" htmlFor="image-url">
+                      <label className="sr-only" htmlFor="image-file">
                         {t.imageUrlLabel}
                       </label>
+
                       <Input
-                        aria-describedby="image-url-description"
-                        autoComplete="off"
-                        autoFocus
+                        id="image-file"
+                        name="image"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
                         disabled={isMutationBusy}
-                        id="image-url"
-                        name="image-url"
-                        onChange={(event) => setImageUrl(event.target.value)}
-                        placeholder={t.imageUrlPlaceholder}
-                        type="url"
-                        value={imageUrl}
+                        aria-describedby="image-url-description"
+                        onChange={(event) => {
+                          setSelectedFile(event.target.files?.[0] ?? null);
+                        }}
+                        className="cursor-pointer"
                       />
+
+                      {selectedFile && (
+                        <p className="mt-1 truncate text-xs text-muted-foreground">
+                          {selectedFile.name}
+                        </p>
+                      )}
                     </div>
 
                     <motion.div
                       className="w-full sm:w-auto"
                       whileHover={
-                        !isMutationBusy &&
-                        isValidImageUrlFormat(imageUrl) &&
-                        !reduceMotion
+                        !isMutationBusy && !reduceMotion
                           ? { scale: 1.03 }
                           : undefined
                       }
@@ -798,9 +786,7 @@ export default function GalleryClient() {
                     >
                       <Button
                         className="w-full sm:w-auto"
-                        disabled={
-                          isMutationBusy || !isValidImageUrlFormat(imageUrl)
-                        }
+                        disabled={isMutationBusy || !selectedFile}
                         size="lg"
                         type="submit"
                       >
@@ -818,11 +804,7 @@ export default function GalleryClient() {
                           locale={locale}
                           reduceMotion={reduceMotion}
                         >
-                          {checkingUrl
-                            ? t.checkingImage
-                            : saving
-                              ? t.savingImage
-                              : t.addImage}
+                          {saving ? t.savingImage : t.addImage}
                         </LocaleText>
                       </Button>
                     </motion.div>

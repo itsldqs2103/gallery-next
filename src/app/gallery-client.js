@@ -518,8 +518,10 @@ export default function GalleryClient() {
     }
   }
 
-  const addImage = async () => {
-    if (!selectedFile) return;
+  const addImage = async (event) => {
+    event.preventDefault();
+
+    if (!selectedFile || isSubmitting) return;
 
     setIsSubmitting(true);
 
@@ -528,6 +530,8 @@ export default function GalleryClient() {
         access: "public",
         handleUploadUrl: "/api/images/upload",
       });
+
+      console.log("Blob uploaded:", blob.url);
 
       const response = await fetch("/api/images", {
         method: "POST",
@@ -545,12 +549,15 @@ export default function GalleryClient() {
         throw new Error(result.error || "Failed to save image");
       }
 
+      console.log("Image saved:", result.image);
+
       setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
 
       toast.success(t("imageAdded"));
     } catch (error) {
-      toast.error(error.message || t("uploadFailed"));
+      console.error("Image upload error:", error);
+      toast.error(error.message || "Image upload failed");
     } finally {
       setIsSubmitting(false);
     }
@@ -729,12 +736,6 @@ export default function GalleryClient() {
                         }}
                         className="cursor-pointer"
                       />
-
-                      {selectedFile && (
-                        <p className="mt-1 truncate text-xs text-muted-foreground">
-                          {selectedFile.name}
-                        </p>
-                      )}
                     </div>
 
                     <motion.div

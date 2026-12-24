@@ -12,10 +12,14 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
+    return Response.json(
+      { error: "Request body must be valid JSON." },
+      { status: 400 },
+    );
   }
 
-  const username = typeof body?.username === "string" ? body.username.trim() : "";
+  const username =
+    typeof body?.username === "string" ? body.username.trim() : "";
   const password = typeof body?.password === "string" ? body.password : "";
   const confirmPassword =
     typeof body?.confirmPassword === "string" ? body.confirmPassword : "";
@@ -36,13 +40,20 @@ export async function POST(request) {
     return Response.json({ error: "Passwords do not match." }, { status: 400 });
   }
   if (await getUserByUsername(username)) {
-    return Response.json({ error: "That username is already taken." }, { status: 409 });
+    return Response.json(
+      { error: "That username is already taken." },
+      { status: 409 },
+    );
   }
 
   const passwordData = await hashPassword(password);
 
   try {
-    const user = await createUser(username, passwordData.salt, passwordData.hash);
+    const user = await createUser(
+      username,
+      passwordData.salt,
+      passwordData.hash,
+    );
     const token = await issueSession(user.user_id);
     const cookieStore = await cookies();
     cookieStore.set(sessionCookieName, token, {
@@ -53,13 +64,19 @@ export async function POST(request) {
       maxAge: sessionDurationSeconds,
     });
 
-    return Response.json({ user: { username: user.username } }, { status: 201 });
+    return Response.json(
+      { user: { username: user.username } },
+      { status: 201 },
+    );
   } catch (error) {
     if (
       error?.code === "SQLITE_CONSTRAINT_UNIQUE" ||
       error?.extendedCode === "SQLITE_CONSTRAINT_UNIQUE"
     ) {
-      return Response.json({ error: "That username is already taken." }, { status: 409 });
+      return Response.json(
+        { error: "That username is already taken." },
+        { status: 409 },
+      );
     }
     throw error;
   }

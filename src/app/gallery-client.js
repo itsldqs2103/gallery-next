@@ -27,6 +27,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+} from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
@@ -846,21 +852,27 @@ export default function GalleryClient() {
                 </div>
               </div>
             ) : images.length === 0 ? (
-              <div className="flex min-h-56 flex-col items-center justify-center rounded-[1.25rem] border border-dashed border-white/10 bg-white/[0.018] px-6 text-center">
-                <span className="mb-3 grid size-11 place-items-center rounded-xl border border-white/8 bg-white/3 text-muted-foreground">
-                  <Images className="size-5" strokeWidth={1.5} />
-                </span>
-                <p className="text-xs text-muted-foreground">
-                  <LocaleText
-                    animateLocale={hasChangedLocale}
-                    delay={0.08}
-                    locale={locale}
-                    reduceMotion={reduceMotion}
+              <Empty className="min-h-56 rounded-[1.25rem] border border-dashed border-white/10 bg-white/[0.018] px-6">
+                <EmptyHeader>
+                  <EmptyMedia
+                    variant="icon"
+                    className="size-11 rounded-xl border border-white/8 bg-white/3 text-muted-foreground"
                   >
-                    {t.emptyImages}
-                  </LocaleText>
-                </p>
-              </div>
+                    <Images className="size-5" strokeWidth={1.5} />
+                  </EmptyMedia>
+
+                  <EmptyDescription className="text-xs">
+                    <LocaleText
+                      animateLocale={hasChangedLocale}
+                      delay={0.08}
+                      locale={locale}
+                      reduceMotion={reduceMotion}
+                    >
+                      {t.emptyImages}
+                    </LocaleText>
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 <AnimatePresence initial={false}>

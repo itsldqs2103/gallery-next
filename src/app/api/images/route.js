@@ -21,13 +21,20 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
+    return Response.json(
+      { error: "Request body must be valid JSON." },
+      { status: 400 },
+    );
   }
 
-  const imageUrl = typeof body?.image_url === "string" ? body.image_url.trim() : "";
+  const imageUrl =
+    typeof body?.image_url === "string" ? body.image_url.trim() : "";
   const parsedUrl = parseImageUrl(imageUrl);
   if (!imageUrl || imageUrl.length > 2048) {
-    return Response.json({ error: "Enter an image URL up to 2048 characters." }, { status: 400 });
+    return Response.json(
+      { error: "Enter an image URL up to 2048 characters." },
+      { status: 400 },
+    );
   }
   if (!parsedUrl) {
     return Response.json(

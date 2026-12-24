@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
+import { connection } from "next/server";
 
 const globalForGallery = globalThis;
 
@@ -221,6 +222,8 @@ export async function createSession(sessionHash, userId, expiresAt) {
 }
 
 export async function getUserBySessionHash(sessionHash) {
+  await connection();
+
   const sql = await getReadyClient();
 
   const result = await sql`

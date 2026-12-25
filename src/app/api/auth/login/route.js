@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getUserByUsername } from "@/lib/gallery-db";
+import { getUserByUsername } from "@/lib/db";
 import { issueSession, sessionCookieName, verifyPassword } from "@/lib/auth";
 
 const REMEMBER_DURATION_SECONDS = 30 * 24 * 60 * 60;

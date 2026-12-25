@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { deleteSession } from "@/lib/gallery-db";
+import { deleteSession } from "@/lib/db";
 import {
   getAuthenticatedUser,
   hashSessionToken,

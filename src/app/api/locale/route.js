@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { localeCookieName, parseLocale } from "@/lib/locale-cookie";
+import { localeCookieName, parseLocale } from "@/lib/locale";
 
 export async function GET() {
   const cookieStore = await cookies();

@@ -1,4 +1,4 @@
-import { deleteImage } from "@/lib/gallery-db";
+import { deleteImage } from "@/lib/db";
 import { getAuthenticatedUser } from "@/lib/auth";
 
 export async function DELETE(_request, context) {

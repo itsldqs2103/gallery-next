@@ -1,7 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
-import { createSession, getUserBySessionHash } from "@/lib/gallery-db";
+import { createSession, getUserBySessionHash } from "@/lib/db";
 
 const scryptAsync = promisify(scrypt);
 export const sessionCookieName = "gallery-session";

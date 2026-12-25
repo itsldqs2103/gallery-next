@@ -1,5 +1,5 @@
 import { getAuthenticatedUser, hashPassword, verifyPassword } from "@/lib/auth";
-import { getUserByUsername, updatePassword } from "@/lib/gallery-db";
+import { getUserByUsername, updatePassword } from "@/lib/db";
 
 export async function POST(request) {
   const user = await getAuthenticatedUser();

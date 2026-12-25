@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { createUser, getUserByUsername } from "@/lib/gallery-db";
+import { createUser, getUserByUsername } from "@/lib/db";
 import {
   hashPassword,
   issueSession,

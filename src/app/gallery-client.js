@@ -759,7 +759,7 @@ export default function GalleryClient() {
                         id="image-file"
                         name="image"
                         type="file"
-                        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+                        accept="image/jpeg,image/png,image/webp"
                         disabled={isMutationBusy}
                         aria-describedby="image-url-description"
                         onChange={(event) => {

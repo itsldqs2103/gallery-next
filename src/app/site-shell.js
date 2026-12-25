@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import { ChevronDown, Copyright } from "lucide-react";
-import { parseLocale } from "@/lib/locale-cookie";
+import { parseLocale } from "@/lib/locale";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,

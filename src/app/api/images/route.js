@@ -1,4 +1,4 @@
-import { addImage, getImages } from "@/lib/gallery-db";
+import { addImage, getImages } from "@/lib/db";
 import { getAuthenticatedUser } from "@/lib/auth";
 
 export async function GET() {

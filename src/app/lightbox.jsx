@@ -38,6 +38,7 @@ function LightboxActionButton({ action, label, icon, disabled = false }) {
     <Button
       type="button"
       aria-label={label}
+      disabled={isDisabled}
       className={`yarl__button ${
         action === "previous"
           ? "yarl__navigation_prev"
@@ -45,7 +46,6 @@ function LightboxActionButton({ action, label, icon, disabled = false }) {
             ? "yarl__navigation_next"
             : ""
       } bg-transparent shadow-none hover:bg-transparent hover:text-white`}
-      disabled={isDisabled}
       onBlur={onBlur}
       onFocus={onFocus}
       onClick={currentAction.handler}
@@ -54,9 +54,9 @@ function LightboxActionButton({ action, label, icon, disabled = false }) {
       variant="ghost"
     >
       {action === "previous" ? (
-        <PreviousIcon className="yarl__icon" />
+        <PreviousIcon className="yarl__icon" aria-hidden="true" />
       ) : action === "next" ? (
-        <NextIcon className="yarl__icon" />
+        <NextIcon className="yarl__icon" aria-hidden="true" />
       ) : (
         icon
       )}
@@ -74,9 +74,9 @@ function LightboxFullscreenButton({ fullscreen, disabled, enter, exit }) {
       key="lightbox-fullscreen"
       type="button"
       aria-label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-      title={fullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-      className="yarl__button bg-transparent shadow-none hover:bg-transparent hover:text-white"
+      aria-pressed={fullscreen}
       disabled={disabled}
+      className="yarl__button bg-transparent shadow-none hover:bg-transparent hover:text-white"
       onBlur={onBlur}
       onFocus={onFocus}
       onClick={fullscreen ? exit : enter}
@@ -84,7 +84,11 @@ function LightboxFullscreenButton({ fullscreen, disabled, enter, exit }) {
       style={{ width: "auto", height: "auto" }}
       variant="ghost"
     >
-      {fullscreen ? <Minimize className="yarl__icon" /> : <Maximize className="yarl__icon" />}
+      {fullscreen ? (
+        <Minimize className="yarl__icon" aria-hidden="true" />
+      ) : (
+        <Maximize className="yarl__icon" aria-hidden="true" />
+      )}
     </Button>
   );
 }
@@ -96,7 +100,7 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
         finite: true,
         preload: 1,
         imageProps: (slide) => ({
-          "aria-label": slide.alt ?? "",
+          alt: slide.alt ?? "",
         }),
       }}
       close={onClose}
@@ -110,7 +114,11 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
       }}
       open={index >= 0}
       plugins={[Zoom, Download, Fullscreen, Counter]}
-      counter={{ container: { style: { top: 0, bottom: "unset" } } }}
+      counter={{
+        container: {
+          style: { top: 0, bottom: "unset" },
+        },
+      }}
       zoom={{
         maxZoomPixelRatio: 5,
         zoomInMultiplier: 2,
@@ -151,7 +159,7 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
             key="lightbox-download"
             action="download"
             label={labels.Download}
-            icon={<DownloadIcon className="yarl__icon" />}
+            icon={<DownloadIcon className="yarl__icon" aria-hidden="true" />}
           />
         ),
         buttonZoomIn: () => (
@@ -159,7 +167,7 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
             key="lightbox-zoom-in"
             action="zoomIn"
             label={labels.ZoomIn}
-            icon={<ZoomIn className="yarl__icon" />}
+            icon={<ZoomIn className="yarl__icon" aria-hidden="true" />}
           />
         ),
         buttonZoomOut: () => (
@@ -167,7 +175,7 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
             key="lightbox-zoom-out"
             action="zoomOut"
             label={labels.ZoomOut}
-            icon={<ZoomOut className="yarl__icon" />}
+            icon={<ZoomOut className="yarl__icon" aria-hidden="true" />}
           />
         ),
         buttonFullscreen: (props) => <LightboxFullscreenButton {...props} />,
@@ -176,7 +184,7 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
             key="lightbox-close"
             action="close"
             label={labels.Close}
-            icon={<X className="yarl__icon" />}
+            icon={<X className="yarl__icon" aria-hidden="true" />}
           />
         ),
       }}

@@ -5,11 +5,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
-
+import NextTopLoader from "nextjs-toploader";
 import { localeCookieName, parseLocale } from "@/lib/locale";
 
 import SiteShell from "./frame";
-import Providers from "./providers";
 
 const manRope = Manrope({
   variable: "--font-manrope",
@@ -52,9 +51,13 @@ async function LocaleContent({ children }) {
   return (
     <html lang={locale} className={`dark ${manRope.variable}`}>
       <body>
-        <Providers>
-          <SiteShell initialLocale={locale}>{children}</SiteShell>
-        </Providers>
+        <NextTopLoader
+          color="#fafafa"
+          showSpinner={false}
+          crawl
+          shadow="0 0 10px #fafafa, 0 0 5px #fafafa"
+        />
+        <SiteShell initialLocale={locale}>{children}</SiteShell>
         <SpeedInsights />
       </body>
     </html>

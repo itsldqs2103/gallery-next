@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@bprogress/next": "^3.2.12",
     "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/blob": "^3.0.1",
@@ -25,6 +24,7 @@
     "moment": "^2.31.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
+    "nextjs-toploader": "^3.9.17",
     "postcss": "^8.5.35",
     "react": "19.3.1",
     "react-dom": "19.3.1",

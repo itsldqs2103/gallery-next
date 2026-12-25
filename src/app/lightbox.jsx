@@ -8,6 +8,7 @@ import Lightbox, {
   useLoseFocus,
   useNavigationState,
 } from "yet-another-react-lightbox";
+import Counter from "yet-another-react-lightbox/plugins/counter";
 import Download from "yet-another-react-lightbox/plugins/download";
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
@@ -109,8 +110,8 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
         view: ({ index: nextIndex }) => onView(nextIndex),
       }}
       open={index >= 0}
-      plugins={[Zoom, Download, Fullscreen]}
-      counter={{ container: { style: { top: "unset", bottom: 0 } } }}
+      plugins={[Zoom, Download, Fullscreen, Counter]}
+      counter={{ container: { style: { top: 0, bottom: "unset" } } }}
       zoom={{
         maxZoomPixelRatio: 5,
         zoomInMultiplier: 2,

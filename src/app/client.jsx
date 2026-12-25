@@ -835,7 +835,7 @@ export default function GalleryClient() {
                       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
                       initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
                       key={image.image_id}
-                      site-shell={!reduceMotion}
+                      data-site-shell={!reduceMotion}
                       transition={{
                         duration: reduceMotion ? 0 : 0.28,
                         ease: "easeOut",

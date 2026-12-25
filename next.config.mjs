@@ -17,7 +17,6 @@ const nextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
 
-  // Enable HSTS globally
   async headers() {
     return [
       {

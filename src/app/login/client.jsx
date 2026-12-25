@@ -220,6 +220,7 @@ export default function LoginClient() {
               <p className="text-center text-xs text-muted-foreground">
                 {t.noAccount}{" "}
                 <Link
+                  prefetch={false}
                   aria-disabled={signingIn}
                   className={`font-medium text-primary underline-offset-4 hover:underline ${
                     signingIn ? "pointer-events-none opacity-50" : ""

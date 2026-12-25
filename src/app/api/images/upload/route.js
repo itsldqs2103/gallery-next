@@ -18,9 +18,11 @@ export async function POST(request) {
           throw new Error("Unauthorized");
         }
 
+        const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+
         return {
-          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
-          maximumSizeInBytes: 1 * 1024 * 1024,
+          allowedExtensions,
+          maximumSizeInBytes: 1024 * 1024,
         };
       },
     });

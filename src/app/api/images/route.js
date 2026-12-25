@@ -6,10 +6,7 @@ export async function GET() {
     const user = await getAuthenticatedUser();
 
     if (!user) {
-      return Response.json(
-        { error: "Sign in to view images." },
-        { status: 401 },
-      );
+      return Response.json({ error: "Sign in to view images." }, { status: 401 });
     }
 
     const images = await getImages(user.user_id);

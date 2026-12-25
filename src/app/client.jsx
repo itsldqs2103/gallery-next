@@ -27,12 +27,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-} from "@/components/ui/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty";
 import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
@@ -93,10 +88,8 @@ const messages = {
     passwordChanged: "Password changed.",
     passwordsMismatch: "Passwords do not match.",
     accountUpdateFailed: "Could not update your account.",
-    usernameDialogDescription:
-      "Enter a new username and confirm with your current password.",
-    passwordDialogDescription:
-      "Enter your current password and choose a new password.",
+    usernameDialogDescription: "Enter a new username and confirm with your current password.",
+    passwordDialogDescription: "Enter your current password and choose a new password.",
     signedInAs: (username) => `Signed in as ${username}`,
     logoutFailed: "Could not sign out. Please try again.",
     logoutSuccess: "Signed out successfully.",
@@ -109,8 +102,7 @@ const messages = {
     urlTooLong: "Image file must be 1 MB or smaller.",
     invalidUrl: "Please select a valid image file.",
     httpOnly: "Only JPEG, PNG, WEBP, GIF, and AVIF images are supported.",
-    imageLoadFailed:
-      "Image upload failed. Please check your file and try again.",
+    imageLoadFailed: "Image upload failed. Please check your file and try again.",
 
     loadFailed: "Could not load your images.",
     addFailed: "Could not add this image.",
@@ -165,8 +157,7 @@ const messages = {
     passwordChanged: "Đã đổi mật khẩu.",
     passwordsMismatch: "Mật khẩu nhập lại không khớp.",
     accountUpdateFailed: "Không thể cập nhật tài khoản.",
-    usernameDialogDescription:
-      "Nhập tên người dùng mới và xác nhận bằng mật khẩu hiện tại.",
+    usernameDialogDescription: "Nhập tên người dùng mới và xác nhận bằng mật khẩu hiện tại.",
     passwordDialogDescription: "Nhập mật khẩu hiện tại và chọn mật khẩu mới.",
     signedInAs: (username) => `Đã đăng nhập với tên ${username}`,
     logoutFailed: "Không thể đăng xuất. Vui lòng thử lại.",
@@ -253,13 +244,7 @@ function SignedInLabel({ label, username }) {
   );
 }
 
-function LocaleText({
-  animateLocale,
-  children,
-  delay = 0,
-  locale,
-  reduceMotion,
-}) {
+function LocaleText({ animateLocale, children, delay = 0, locale, reduceMotion }) {
   return (
     <motion.span
       animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
@@ -317,7 +302,7 @@ export default function GalleryClient() {
   const [selectedFile, setSelectedFile] = useState(null);
   const fileInputRef = useRef(null);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const [saving] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const [deletingId, setDeletingId] = useState(null);
@@ -399,9 +384,7 @@ export default function GalleryClient() {
         const latestImages = await fetchGalleryImages();
         if (active) {
           setImages((currentImages) =>
-            haveSameImages(currentImages, latestImages)
-              ? currentImages
-              : latestImages,
+            haveSameImages(currentImages, latestImages) ? currentImages : latestImages,
           );
           galleryRefreshFailedRef.current = false;
         }
@@ -602,16 +585,11 @@ export default function GalleryClient() {
         method: "DELETE",
       });
       if (!response.ok) {
-        showErrorToast(
-          locale,
-          response.status === 404 ? "imageNotFound" : "deleteFailed",
-        );
+        showErrorToast(locale, response.status === 404 ? "imageNotFound" : "deleteFailed");
         return;
       }
 
-      setImages((current) =>
-        current.filter((image) => image.image_id !== imageId),
-      );
+      setImages((current) => current.filter((image) => image.image_id !== imageId));
       setDeleteDialogImageId(null);
       showSuccessToast(locale, "imageDeleted");
       try {
@@ -646,10 +624,7 @@ export default function GalleryClient() {
             <Card className="overflow-hidden rounded-3xl border border-white/10 bg-card shadow-[0_24px_80px_-48px_rgba(0,0,0,.95)]">
               <CardHeader className="flex flex-row items-center gap-3 space-y-0 px-5 pb-3 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
-                  <h1
-                    id="upload-heading"
-                    className="font-heading text-base font-semibold"
-                  >
+                  <h1 id="upload-heading" className="font-heading text-base font-semibold">
                     <LocaleText
                       animateLocale={hasChangedLocale}
                       delay={0}
@@ -684,9 +659,7 @@ export default function GalleryClient() {
                           type="button"
                           variant="outline"
                         >
-                          <span className="max-w-36 truncate">
-                            {user.username}
-                          </span>
+                          <span className="max-w-36 truncate">{user.username}</span>
                           <ChevronDown
                             aria-hidden="true"
                             className="size-3.5 shrink-0 text-muted-foreground"
@@ -704,25 +677,16 @@ export default function GalleryClient() {
                         </DropdownMenuLabel>
                       </DropdownMenuGroup>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        disabled={isMutationBusy}
-                        onClick={openUsernameDialog}
-                      >
+                      <DropdownMenuItem disabled={isMutationBusy} onClick={openUsernameDialog}>
                         <UserRound aria-hidden="true" />
                         {t.changeUsername}
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        disabled={isMutationBusy}
-                        onClick={openPasswordDialog}
-                      >
+                      <DropdownMenuItem disabled={isMutationBusy} onClick={openPasswordDialog}>
                         <KeyRound aria-hidden="true" />
                         {t.changePassword}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        disabled={isMutationBusy}
-                        onClick={signOut}
-                      >
+                      <DropdownMenuItem disabled={isMutationBusy} onClick={signOut}>
                         <LogOut aria-hidden="true" />
                         {t.signOut}
                       </DropdownMenuItem>
@@ -782,11 +746,7 @@ export default function GalleryClient() {
 
                     <motion.div
                       className="w-full sm:w-auto"
-                      whileHover={
-                        !isMutationBusy && !reduceMotion
-                          ? { scale: 1.03 }
-                          : undefined
-                      }
+                      whileHover={!isMutationBusy && !reduceMotion ? { scale: 1.03 } : undefined}
                       whileTap={!reduceMotion ? { scale: 0.97 } : undefined}
                       transition={{
                         type: "spring",
@@ -801,10 +761,7 @@ export default function GalleryClient() {
                         type="submit"
                       >
                         {isSubmitting ? (
-                          <LoaderCircle
-                            aria-hidden="true"
-                            className="size-4 animate-spin"
-                          />
+                          <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                         ) : (
                           <Plus aria-hidden="true" className="size-4" />
                         )}
@@ -826,11 +783,7 @@ export default function GalleryClient() {
         </section>
 
         {user ? (
-          <section
-            aria-busy={loading}
-            aria-labelledby="gallery-heading"
-            className="mt-7"
-          >
+          <section aria-busy={loading} aria-labelledby="gallery-heading" className="mt-7">
             <h2 id="gallery-heading" className="sr-only">
               {t.galleryHeading}
             </h2>
@@ -841,10 +794,7 @@ export default function GalleryClient() {
                 role="status"
               >
                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                  <LoaderCircle
-                    aria-hidden="true"
-                    className="size-5 animate-spin text-primary"
-                  />
+                  <LoaderCircle aria-hidden="true" className="size-5 animate-spin text-primary" />
                   <span>{t.loadingImages}</span>
                 </div>
               </div>
@@ -877,16 +827,8 @@ export default function GalleryClient() {
                     <motion.div
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       className="min-w-0"
-                      exit={
-                        reduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.96, y: 8 }
-                      }
-                      initial={
-                        reduceMotion
-                          ? false
-                          : { opacity: 0, scale: 0.97, y: 12 }
-                      }
+                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 12 }}
                       key={image.image_id}
                       site-shell={!reduceMotion}
                       transition={{
@@ -919,18 +861,14 @@ export default function GalleryClient() {
                                 onLoad={() => {
                                   setLoadedImageIds((previous) => {
                                     const next = new Set(previous);
-                                    next.add(
-                                      `${image.image_id}:${image.image_url}`,
-                                    );
+                                    next.add(`${image.image_id}:${image.image_url}`);
                                     return next;
                                   });
                                 }}
                                 onError={() => {
                                   setLoadedImageIds((previous) => {
                                     const next = new Set(previous);
-                                    next.delete(
-                                      `${image.image_id}:${image.image_url}`,
-                                    );
+                                    next.delete(`${image.image_id}:${image.image_url}`);
                                     return next;
                                   });
                                 }}
@@ -938,26 +876,18 @@ export default function GalleryClient() {
                             </button>
                             {user &&
                             image.can_delete &&
-                            loadedImageIds.has(
-                              `${image.image_id}:${image.image_url}`,
-                            ) ? (
+                            loadedImageIds.has(`${image.image_id}:${image.image_url}`) ? (
                               <motion.div
                                 className="absolute right-3 top-3 transition-all duration-200 ease-out sm:pointer-events-none sm:translate-y-1 sm:scale-95 sm:opacity-0 sm:group-hover:pointer-events-auto sm:group-hover:translate-y-0 sm:group-hover:scale-100 sm:group-hover:opacity-100 sm:group-focus-within:pointer-events-auto sm:group-focus-within:translate-y-0 sm:group-focus-within:scale-100 sm:group-focus-within:opacity-100"
                                 transition={{ duration: 0.16 }}
-                                whileHover={
-                                  !reduceMotion ? { scale: 1.08 } : undefined
-                                }
-                                whileTap={
-                                  !reduceMotion ? { scale: 0.94 } : undefined
-                                }
+                                whileHover={!reduceMotion ? { scale: 1.08 } : undefined}
+                                whileTap={!reduceMotion ? { scale: 0.94 } : undefined}
                               >
                                 <Button
                                   aria-label={t.deleteImage(index + 1)}
                                   aria-busy={deletingId === image.image_id}
                                   disabled={isMutationBusy}
-                                  onClick={() =>
-                                    setDeleteDialogImageId(image.image_id)
-                                  }
+                                  onClick={() => setDeleteDialogImageId(image.image_id)}
                                   size="icon"
                                   type="button"
                                   variant="secondary"
@@ -1005,9 +935,7 @@ export default function GalleryClient() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{t.changeUsername}</DialogTitle>
-              <DialogDescription>
-                {t.usernameDialogDescription}
-              </DialogDescription>
+              <DialogDescription>{t.usernameDialogDescription}</DialogDescription>
             </DialogHeader>
             <form className="grid gap-3" onSubmit={changeUsername}>
               <div className="grid gap-1.5">
@@ -1025,10 +953,7 @@ export default function GalleryClient() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium"
-                  htmlFor="username-current-password"
-                >
+                <label className="text-xs font-medium" htmlFor="username-current-password">
                   {t.currentPassword}
                 </label>
                 <Input
@@ -1041,26 +966,15 @@ export default function GalleryClient() {
                 />
               </div>
               <DialogFooter>
-                <DialogClose
-                  render={
-                    <Button disabled={isMutationBusy} variant="outline" />
-                  }
-                >
+                <DialogClose render={<Button disabled={isMutationBusy} variant="outline" />}>
                   {t.cancelDelete}
                 </DialogClose>
                 <Button
-                  disabled={
-                    isMutationBusy ||
-                    newUsername.trim().length < 3 ||
-                    !accountPassword
-                  }
+                  disabled={isMutationBusy || newUsername.trim().length < 3 || !accountPassword}
                   type="submit"
                 >
                   {updatingAccount ? (
-                    <LoaderCircle
-                      aria-hidden="true"
-                      className="size-4 animate-spin"
-                    />
+                    <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                   ) : null}
                   {t.saveUsername}
                 </Button>
@@ -1082,16 +996,11 @@ export default function GalleryClient() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{t.changePassword}</DialogTitle>
-              <DialogDescription>
-                {t.passwordDialogDescription}
-              </DialogDescription>
+              <DialogDescription>{t.passwordDialogDescription}</DialogDescription>
             </DialogHeader>
             <form className="grid gap-3" onSubmit={changePassword}>
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium"
-                  htmlFor="account-current-password"
-                >
+                <label className="text-xs font-medium" htmlFor="account-current-password">
                   {t.currentPassword}
                 </label>
                 <Input
@@ -1104,10 +1013,7 @@ export default function GalleryClient() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium"
-                  htmlFor="account-new-password"
-                >
+                <label className="text-xs font-medium" htmlFor="account-new-password">
                   {t.newPassword}
                 </label>
                 <Input
@@ -1121,10 +1027,7 @@ export default function GalleryClient() {
                 />
               </div>
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium"
-                  htmlFor="account-confirm-password"
-                >
+                <label className="text-xs font-medium" htmlFor="account-confirm-password">
                   {t.confirmPassword}
                 </label>
                 <Input
@@ -1138,11 +1041,7 @@ export default function GalleryClient() {
                 />
               </div>
               <DialogFooter>
-                <DialogClose
-                  render={
-                    <Button disabled={isMutationBusy} variant="outline" />
-                  }
-                >
+                <DialogClose render={<Button disabled={isMutationBusy} variant="outline" />}>
                   {t.cancelDelete}
                 </DialogClose>
                 <Button
@@ -1155,10 +1054,7 @@ export default function GalleryClient() {
                   type="submit"
                 >
                   {updatingAccount ? (
-                    <LoaderCircle
-                      aria-hidden="true"
-                      className="size-4 animate-spin"
-                    />
+                    <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                   ) : null}
                   {t.savePassword}
                 </Button>
@@ -1179,11 +1075,7 @@ export default function GalleryClient() {
               <DialogDescription>{t.deleteDialogDescription}</DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <DialogClose
-                render={
-                  <Button disabled={deletingId !== null} variant="outline" />
-                }
-              >
+              <DialogClose render={<Button disabled={deletingId !== null} variant="outline" />}>
                 {t.cancelDelete}
               </DialogClose>
               <Button
@@ -1192,10 +1084,7 @@ export default function GalleryClient() {
                 variant="destructive"
               >
                 {deletingId === deleteDialogImageId ? (
-                  <LoaderCircle
-                    aria-hidden="true"
-                    className="size-4 animate-spin"
-                  />
+                  <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                 ) : null}
                 {t.confirmDelete}
               </Button>

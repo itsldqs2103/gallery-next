@@ -10,38 +10,23 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json(
-      { error: "Request body must be valid JSON." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
 
-  const username =
-    typeof body?.username === "string" ? body.username.trim() : "";
+  const username = typeof body?.username === "string" ? body.username.trim() : "";
 
   const password = typeof body?.password === "string" ? body.password : "";
 
   const rememberLogin = body?.rememberLogin === true;
 
-  if (
-    !username ||
-    username.length > 64 ||
-    !password ||
-    password.length > 1024
-  ) {
-    return Response.json(
-      { error: "Enter a valid username and password." },
-      { status: 400 },
-    );
+  if (!username || username.length > 64 || !password || password.length > 1024) {
+    return Response.json({ error: "Enter a valid username and password." }, { status: 400 });
   }
 
   const user = await getUserByUsername(username);
 
   if (!(await verifyPassword(password, user))) {
-    return Response.json(
-      { error: "Invalid username or password." },
-      { status: 401 },
-    );
+    return Response.json({ error: "Invalid username or password." }, { status: 401 });
   }
 
   const token = await issueSession(user.user_id);

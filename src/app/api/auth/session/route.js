@@ -1,10 +1,6 @@
 import { cookies } from "next/headers";
 import { deleteSession } from "@/lib/db";
-import {
-  getAuthenticatedUser,
-  hashSessionToken,
-  sessionCookieName,
-} from "@/lib/auth";
+import { getAuthenticatedUser, hashSessionToken, sessionCookieName } from "@/lib/auth";
 
 export async function GET() {
   const user = await getAuthenticatedUser();

@@ -39,12 +39,7 @@ const buttonVariants = cva(
   },
 );
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  ...props
-}) {
+function Button({ className, variant = "default", size = "default", ...props }) {
   return (
     <ButtonPrimitive
       data-slot="button"

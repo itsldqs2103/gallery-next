@@ -15,8 +15,7 @@ const manRope = Manrope({
 export const metadata = {
   applicationName: "GalleryNext",
   title: "GalleryNext — Your image collection",
-  description:
-    "A simple gallery for adding, browsing, and managing your images.",
+  description: "A simple gallery for adding, browsing, and managing your images.",
   keywords: ["GalleryNext", "image gallery", "photo collection"],
   robots: {
     index: true,
@@ -26,16 +25,14 @@ export const metadata = {
     type: "website",
     siteName: "GalleryNext",
     title: "GalleryNext — Your image collection",
-    description:
-      "A simple gallery for adding, browsing, and managing your images.",
+    description: "A simple gallery for adding, browsing, and managing your images.",
     locale: "en_US",
     alternateLocale: ["vi_VN"],
   },
   twitter: {
     card: "summary",
     title: "GalleryNext — Your image collection",
-    description:
-      "A simple gallery for adding, browsing, and managing your images.",
+    description: "A simple gallery for adding, browsing, and managing your images.",
   },
   other: {
     google: "notranslate",

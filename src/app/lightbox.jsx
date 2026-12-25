@@ -38,11 +38,7 @@ function LightboxNavigationButton({ direction, label }) {
       type="button"
       variant="ghost"
     >
-      {isPrevious ? (
-        <PreviousIcon className="yarl__icon" />
-      ) : (
-        <NextIcon className="yarl__icon" />
-      )}
+      {isPrevious ? <PreviousIcon className="yarl__icon" /> : <NextIcon className="yarl__icon" />}
     </Button>
   );
 }
@@ -65,13 +61,7 @@ function LightboxCloseButton({ label }) {
   );
 }
 
-export default function GalleryLightbox({
-  index,
-  labels,
-  onClose,
-  onView,
-  slides,
-}) {
+export default function GalleryLightbox({ index, labels, onClose, onView, slides }) {
   return (
     <Lightbox
       carousel={{
@@ -102,16 +92,10 @@ export default function GalleryLightbox({
         ),
 
         buttonNext: () => (
-          <LightboxNavigationButton
-            direction="next"
-            key="lightbox-next"
-            label={labels.Next}
-          />
+          <LightboxNavigationButton direction="next" key="lightbox-next" label={labels.Next} />
         ),
 
-        buttonClose: () => (
-          <LightboxCloseButton key="lightbox-close" label={labels.Close} />
-        ),
+        buttonClose: () => <LightboxCloseButton key="lightbox-close" label={labels.Close} />,
       }}
       slides={slides}
     />

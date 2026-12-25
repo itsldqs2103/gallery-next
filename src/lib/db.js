@@ -10,9 +10,7 @@ function getClient() {
     const url = process.env.DATABASE_URL;
 
     if (!url) {
-      throw new Error(
-        "DATABASE_URL must be set to connect to the Neon database.",
-      );
+      throw new Error("DATABASE_URL must be set to connect to the Neon database.");
     }
 
     globalForGallery.galleryDatabase = neon(url);
@@ -145,10 +143,7 @@ export async function deleteImage(imageId, ownerId) {
   if (image.image_url) {
     const blobUrl = new URL(image.image_url);
 
-    if (
-      blobUrl.protocol === "https:" &&
-      blobUrl.hostname.endsWith(".blob.vercel-storage.com")
-    ) {
+    if (blobUrl.protocol === "https:" && blobUrl.hostname.endsWith(".blob.vercel-storage.com")) {
       await del(image.image_url);
     }
   }

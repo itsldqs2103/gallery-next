@@ -5,10 +5,7 @@ export async function POST(request) {
   const user = await getAuthenticatedUser();
 
   if (!user) {
-    return Response.json(
-      { error: "Sign in to change your username." },
-      { status: 401 },
-    );
+    return Response.json({ error: "Sign in to change your username." }, { status: 401 });
   }
 
   let body;
@@ -16,14 +13,10 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json(
-      { error: "Request body must be valid JSON." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
 
-  const username =
-    typeof body?.username === "string" ? body.username.trim() : "";
+  const username = typeof body?.username === "string" ? body.username.trim() : "";
 
   const password = typeof body?.password === "string" ? body.password : "";
 
@@ -35,19 +28,13 @@ export async function POST(request) {
   }
 
   if (!password) {
-    return Response.json(
-      { error: "Enter your current password." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Enter your current password." }, { status: 400 });
   }
 
   const account = await getUserByUsername(user.username);
 
   if (!(await verifyPassword(password, account))) {
-    return Response.json(
-      { error: "Invalid current password." },
-      { status: 401 },
-    );
+    return Response.json({ error: "Invalid current password." }, { status: 401 });
   }
 
   if (username.toLowerCase() === user.username.toLowerCase()) {
@@ -55,10 +42,7 @@ export async function POST(request) {
   }
 
   if (await getUserByUsername(username)) {
-    return Response.json(
-      { error: "That username is already taken." },
-      { status: 409 },
-    );
+    return Response.json({ error: "That username is already taken." }, { status: 409 });
   }
 
   try {
@@ -70,10 +54,7 @@ export async function POST(request) {
       error?.code === "SQLITE_CONSTRAINT_UNIQUE" ||
       error?.extendedCode === "SQLITE_CONSTRAINT_UNIQUE"
     ) {
-      return Response.json(
-        { error: "That username is already taken." },
-        { status: 409 },
-      );
+      return Response.json({ error: "That username is already taken." }, { status: 409 });
     }
 
     throw error;

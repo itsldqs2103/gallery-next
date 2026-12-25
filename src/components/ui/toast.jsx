@@ -97,11 +97,7 @@ function ToastDescription({ className, ...props }) {
   );
 }
 
-function ToastAction({
-  className,
-  render = <Button variant="outline" size="sm" />,
-  ...props
-}) {
+function ToastAction({ className, render = <Button variant="outline" size="sm" />, ...props }) {
   return (
     <ToastPrimitive.Action
       data-slot="toast-action"

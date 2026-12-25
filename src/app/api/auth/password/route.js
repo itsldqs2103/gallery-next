@@ -4,34 +4,22 @@ import { getUserByUsername, updatePassword } from "@/lib/db";
 export async function POST(request) {
   const user = await getAuthenticatedUser();
   if (!user) {
-    return Response.json(
-      { error: "Sign in to change your password." },
-      { status: 401 },
-    );
+    return Response.json({ error: "Sign in to change your password." }, { status: 401 });
   }
 
   let body;
   try {
     body = await request.json();
   } catch {
-    return Response.json(
-      { error: "Request body must be valid JSON." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
 
-  const currentPassword =
-    typeof body?.currentPassword === "string" ? body.currentPassword : "";
-  const newPassword =
-    typeof body?.newPassword === "string" ? body.newPassword : "";
-  const confirmPassword =
-    typeof body?.confirmPassword === "string" ? body.confirmPassword : "";
+  const currentPassword = typeof body?.currentPassword === "string" ? body.currentPassword : "";
+  const newPassword = typeof body?.newPassword === "string" ? body.newPassword : "";
+  const confirmPassword = typeof body?.confirmPassword === "string" ? body.confirmPassword : "";
 
   if (!currentPassword) {
-    return Response.json(
-      { error: "Enter your current password." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Enter your current password." }, { status: 400 });
   }
   if (!newPassword || newPassword.length < 8 || newPassword.length > 1024) {
     return Response.json(
@@ -45,10 +33,7 @@ export async function POST(request) {
 
   const account = await getUserByUsername(user.username);
   if (!(await verifyPassword(currentPassword, account))) {
-    return Response.json(
-      { error: "Invalid current password." },
-      { status: 401 },
-    );
+    return Response.json({ error: "Invalid current password." }, { status: 401 });
   }
 
   const passwordData = await hashPassword(newPassword);

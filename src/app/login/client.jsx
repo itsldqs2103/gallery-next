@@ -138,10 +138,7 @@ export default function LoginClient() {
               onSubmit={signIn}
             >
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium text-foreground/80"
-                  htmlFor="login-username"
-                >
+                <label className="text-xs font-medium text-foreground/80" htmlFor="login-username">
                   {t.usernameLabel}
                 </label>
 
@@ -157,10 +154,7 @@ export default function LoginClient() {
               </div>
 
               <div className="grid gap-1.5">
-                <label
-                  className="text-xs font-medium text-foreground/80"
-                  htmlFor="login-password"
-                >
+                <label className="text-xs font-medium text-foreground/80" htmlFor="login-password">
                   {t.passwordLabel}
                 </label>
 
@@ -178,9 +172,7 @@ export default function LoginClient() {
                   <Checkbox
                     id="show-password"
                     checked={showPassword}
-                    onCheckedChange={(checked) =>
-                      setShowPassword(checked === true)
-                    }
+                    onCheckedChange={(checked) => setShowPassword(checked === true)}
                     disabled={signingIn}
                   />
 
@@ -196,9 +188,7 @@ export default function LoginClient() {
                   <Checkbox
                     id="remember-login"
                     checked={rememberLogin}
-                    onCheckedChange={(checked) =>
-                      setRememberLogin(checked === true)
-                    }
+                    onCheckedChange={(checked) => setRememberLogin(checked === true)}
                     disabled={signingIn}
                   />
 
@@ -218,10 +208,7 @@ export default function LoginClient() {
                 type="submit"
               >
                 {signingIn ? (
-                  <LoaderCircle
-                    aria-hidden="true"
-                    className="size-4 animate-spin"
-                  />
+                  <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                 ) : null}
 
                 {signingIn ? t.signingIn : t.signIn}

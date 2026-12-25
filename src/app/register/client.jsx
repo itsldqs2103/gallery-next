@@ -15,8 +15,7 @@ const messages = {
     documentTitle: "GalleryNext — Create account",
     errorTitle: "Something went wrong",
     registerHeading: "Create your GalleryNext account",
-    registerDescription:
-      "Register to upload images and manage the images you add.",
+    registerDescription: "Register to upload images and manage the images you add.",
     usernameLabel: "Username",
     usernamePlaceholder: "Choose a username",
     passwordLabel: "Password",
@@ -33,8 +32,7 @@ const messages = {
     documentTitle: "GalleryNext — Tạo tài khoản",
     errorTitle: "Đã xảy ra lỗi",
     registerHeading: "Tạo tài khoản GalleryNext",
-    registerDescription:
-      "Đăng ký để tải ảnh lên và quản lý những ảnh do bạn thêm.",
+    registerDescription: "Đăng ký để tải ảnh lên và quản lý những ảnh do bạn thêm.",
     usernameLabel: "Tên người dùng",
     usernamePlaceholder: "Chọn tên người dùng",
     passwordLabel: "Mật khẩu",
@@ -131,9 +129,7 @@ export default function RegisterClient() {
   }
 
   const formInvalid =
-    username.trim().length < 3 ||
-    password.length < 8 ||
-    confirmPassword !== password;
+    username.trim().length < 3 || password.length < 8 || confirmPassword !== password;
 
   return (
     <main className="flex flex-1 items-center justify-center py-8 text-foreground sm:py-12">
@@ -227,9 +223,7 @@ export default function RegisterClient() {
                 <Checkbox
                   id="show-password"
                   checked={showPassword}
-                  onCheckedChange={(checked) =>
-                    setShowPassword(checked === true)
-                  }
+                  onCheckedChange={(checked) => setShowPassword(checked === true)}
                   disabled={creatingAccount}
                 />
                 <label
@@ -249,10 +243,7 @@ export default function RegisterClient() {
               >
                 {creatingAccount ? (
                   <>
-                    <LoaderCircle
-                      aria-hidden="true"
-                      className="size-4 animate-spin"
-                    />
+                    <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
                     {t.creatingAccount}
                   </>
                 ) : (

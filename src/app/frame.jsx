@@ -116,23 +116,13 @@ export default function SiteShell({ children, initialLocale }) {
                   type="button"
                   variant="outline"
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`fi fi-${localeFlags[locale]}`}
-                  />
+                  <span aria-hidden="true" className={`fi fi-${localeFlags[locale]}`} />
                   {t.localeNames[locale]}
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="size-3.5 text-muted-foreground"
-                  />
+                  <ChevronDown aria-hidden="true" className="size-3.5 text-muted-foreground" />
                 </Button>
               }
             />
-            <DropdownMenuContent
-              align="end"
-              className="min-w-42"
-              sideOffset={8}
-            >
+            <DropdownMenuContent align="end" className="min-w-42" sideOffset={8}>
               <DropdownMenuGroup>
                 <DropdownMenuLabel>{t.language}</DropdownMenuLabel>
                 <DropdownMenuRadioGroup
@@ -197,16 +187,11 @@ export default function SiteShell({ children, initialLocale }) {
           </a>
           {buildVersion ? (
             <>
-              <span
-                aria-hidden="true"
-                className="mx-1 text-muted-foreground/50"
-              >
+              <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
                 ·
               </span>
               <span>{t.build}</span>
-              <span className="font-medium text-foreground/80">
-                {buildVersion}
-              </span>
+              <span className="font-medium text-foreground/80">{buildVersion}</span>
             </>
           ) : null}
         </footer>

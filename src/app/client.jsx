@@ -131,17 +131,6 @@ const messages = {
     deleteImage: (index) => `Delete image ${index}`,
     viewImage: (index) => `View image ${index}`,
     imageAlt: (index) => `Saved gallery image ${index}`,
-
-    lightboxLabels: {
-      Previous: "Previous image",
-      Next: "Next image",
-      Close: "Close image viewer",
-      Slide: "Slide",
-      Carousel: "Image carousel",
-      Lightbox: "Image viewer",
-      "Photo gallery": "Image gallery",
-      "{index} of {total}": "{index} of {total}",
-    },
   },
 
   vi: {
@@ -200,17 +189,6 @@ const messages = {
     deleteImage: (index) => `Xóa hình ảnh ${index}`,
     viewImage: (index) => `Xem hình ảnh ${index}`,
     imageAlt: (index) => `Hình ảnh đã lưu ${index}`,
-
-    lightboxLabels: {
-      Previous: "Hình ảnh trước",
-      Next: "Hình ảnh tiếp theo",
-      Close: "Đóng trình xem hình ảnh",
-      Slide: "Trang chiếu",
-      Carousel: "Băng chuyền hình ảnh",
-      Lightbox: "Trình xem hình ảnh",
-      "Photo gallery": "Thư viện ảnh",
-      "{index} of {total}": "{index} trên {total}",
-    },
   },
 };
 
@@ -922,7 +900,6 @@ export default function GalleryClient() {
             {lightboxIndex >= 0 && (
               <GalleryLightbox
                 index={lightboxIndex}
-                labels={t.lightboxLabels}
                 onClose={() => setLightboxIndex(-1)}
                 onView={setLightboxIndex}
                 slides={slides}

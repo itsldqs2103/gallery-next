@@ -4,8 +4,9 @@ import "yet-another-react-lightbox/styles.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Manrope } from "next/font/google";
 import { cookies } from "next/headers";
-import { Suspense } from "react";
 import NextTopLoader from "nextjs-toploader";
+import { Suspense } from "react";
+
 import { localeCookieName, parseLocale } from "@/lib/locale";
 
 import SiteShell from "./frame";

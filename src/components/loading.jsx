@@ -1,6 +1,6 @@
 "use client";
 
-import { useSiteLocale } from "../app/site-shell";
+import { useSiteLocale } from "../app/frame";
 import { Spinner } from "./ui/spinner";
 
 export default function Loading() {

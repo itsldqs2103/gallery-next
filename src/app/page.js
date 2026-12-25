@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAuthenticatedUser } from "@/lib/auth";
-import GalleryClient from "./gallery-client";
+import GalleryClient from "./client";
 import Loading from "@/components/loading";
 
 async function HomeContent() {

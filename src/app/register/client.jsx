@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
-import { useSiteLocale } from "../site-shell";
+import { useSiteLocale } from "../frame";
 
 const messages = {
   en: {

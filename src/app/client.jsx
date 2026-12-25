@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useInView } from "react-intersection-observer";
-import { useSiteLocale } from "./site-shell";
+import { useSiteLocale } from "./frame";
 import {
   ChevronDown,
   Images,
@@ -49,7 +49,7 @@ import { upload } from "@vercel/blob/client";
 
 const MAX_IMAGE_SIZE = 1 * 1024 * 1024;
 
-const GalleryLightbox = dynamic(() => import("./gallery-lightbox"), {
+const GalleryLightbox = dynamic(() => import("./lightbox"), {
   ssr: false,
 });
 
@@ -888,7 +888,7 @@ export default function GalleryClient() {
                           : { opacity: 0, scale: 0.97, y: 12 }
                       }
                       key={image.image_id}
-                      layout={!reduceMotion}
+                      site-shell={!reduceMotion}
                       transition={{
                         duration: reduceMotion ? 0 : 0.28,
                         ease: "easeOut",

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { Manrope } from "next/font/google";
 import { localeCookieName, parseLocale } from "@/lib/locale";
-import SiteShell from "./site-shell";
+import SiteShell from "./frame";
 import "./globals.css";
 import "yet-another-react-lightbox/styles.css";
 

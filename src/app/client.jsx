@@ -79,7 +79,7 @@ const messages = {
     documentTitle: "GalleryNext — Image gallery",
     uploadHeading: "Add an image",
     uploadDescription:
-      "Select an image file from your device. It will be uploaded to secure cloud storage.",
+      "Select an image file from your device. It will be uploaded to secure cloud storage. Maximum file size: 1 MB.",
     signOut: "Sign out",
     changeUsername: "Change username",
     changePassword: "Change password",
@@ -151,7 +151,7 @@ const messages = {
     documentTitle: "GalleryNext — Thư viện ảnh",
     uploadHeading: "Thêm hình ảnh",
     uploadDescription:
-      "Chọn tệp hình ảnh từ thiết bị của bạn để tải lên bộ nhớ đám mây.",
+      "Chọn tệp hình ảnh từ thiết bị của bạn để tải lên bộ nhớ đám mây. Dung lượng tối đa: 1 MB.",
     signOut: "Đăng xuất",
     changeUsername: "Đổi tên người dùng",
     changePassword: "Đổi mật khẩu",
@@ -759,7 +759,7 @@ export default function GalleryClient() {
                         id="image-file"
                         name="image"
                         type="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept=".jpg, .jpeg, .png, .webp"
                         disabled={isMutationBusy}
                         aria-describedby="image-url-description"
                         onChange={(event) => {

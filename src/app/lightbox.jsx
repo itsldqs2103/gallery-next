@@ -93,11 +93,24 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
         scrollToZoom: true,
       }}
       download={{
-        download: ({ slide }) => {
-          const link = document.createElement("a");
-          link.href = slide.downloadUrl || slide.src;
-          link.download = slide.downloadFilename || slide.alt || "image";
-          link.click();
+        download: async ({ slide, saveAs }) => {
+          try {
+            const response = await fetch(slide.src);
+
+            if (!response.ok) {
+              throw new Error("Failed to download image");
+            }
+
+            const blob = await response.blob();
+
+            const filename = slide.alt?.trim()
+              ? `${slide.alt.replace(/[<>:"/\\|?*]/g, "_")}.jpg`
+              : "image.jpg";
+
+            saveAs(blob, filename);
+          } catch (error) {
+            console.error("Download failed:", error);
+          }
         },
       }}
       render={{

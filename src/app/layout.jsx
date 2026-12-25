@@ -55,8 +55,7 @@ async function LocaleContent({ children }) {
         <NextTopLoader
           color="#fafafa"
           showSpinner={false}
-          crawl
-          initialPosition={0}
+          initialPosition={0.01}
           shadow="0 0 10px #fafafa, 0 0 5px #fafafa"
         />
         <SiteShell initialLocale={locale}>{children}</SiteShell>

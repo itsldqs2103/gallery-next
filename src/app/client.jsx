@@ -250,7 +250,7 @@ function LocaleText({ animateLocale, children, delay = 0, locale, reduceMotion }
   );
 }
 
-function LazyGalleryImage({ alt, reduceMotion, src }) {
+function LazyGalleryImage({ alt, onError, onLoad, reduceMotion, src }) {
   const { ref, inView } = useInView({
     fallbackInView: true,
     rootMargin: "250px",
@@ -265,7 +265,14 @@ function LazyGalleryImage({ alt, reduceMotion, src }) {
           transition={{ duration: 0.35, ease: "easeOut" }}
           className="relative h-full w-full"
         >
-          <Image src={src} alt={alt} fill={true} className="object-cover" />
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            className="object-cover"
+            onLoad={onLoad}
+            onError={onError}
+          />
         </motion.div>
       ) : null}
     </div>

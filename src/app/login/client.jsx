@@ -1,7 +1,6 @@
 "use client";
 
 import { LoaderCircle } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -105,6 +104,8 @@ export default function LoginClient() {
 
       setUsername("");
       setPassword("");
+      setShowPassword(false);
+      setRememberLogin(false);
 
       router.replace("/");
     } catch {
@@ -219,8 +220,7 @@ export default function LoginClient() {
 
               <p className="text-center text-xs text-muted-foreground">
                 {t.noAccount}{" "}
-                <Link
-                  prefetch={false}
+                <a
                   aria-disabled={signingIn}
                   className={`font-medium text-primary underline-offset-4 hover:underline ${
                     signingIn ? "pointer-events-none opacity-50" : ""
@@ -229,7 +229,7 @@ export default function LoginClient() {
                   tabIndex={signingIn ? -1 : 0}
                 >
                   {t.createAccount}
-                </Link>
+                </a>
               </p>
             </form>
           </CardContent>

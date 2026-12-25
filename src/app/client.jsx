@@ -100,7 +100,6 @@ const messages = {
     logoutFailed: "Could not sign out. Please try again.",
     logoutSuccess: "Signed out successfully.",
     authChecking: "Checking sign-in",
-
     imageUrlLabel: "Image file",
     imageUrlPlaceholder: "Choose an image file",
     uploadFormLabel: "Add an image from your device",
@@ -109,7 +108,6 @@ const messages = {
     invalidUrl: "Please select a valid image file.",
     httpOnly: "Only JPEG, PNG, WEBP, GIF, and AVIF images are supported.",
     imageLoadFailed: "Image upload failed. Please check your file and try again.",
-
     loadFailed: "Could not load your images.",
     addFailed: "Could not add this image.",
     deleteFailed: "Could not delete this image.",
@@ -128,7 +126,6 @@ const messages = {
     checkingImage: "Uploading image...",
     savingImage: "Uploading...",
     addImage: "Upload image",
-
     deleteImage: (index) => `Delete image ${index}`,
     viewImage: (index) => `View image ${index}`,
     imageAlt: (index) => `Saved gallery image ${index}`,
@@ -158,7 +155,6 @@ const messages = {
     logoutFailed: "Không thể đăng xuất. Vui lòng thử lại.",
     logoutSuccess: "Đăng xuất thành công.",
     authChecking: "Đang kiểm tra đăng nhập",
-
     imageUrlLabel: "Tệp hình ảnh",
     imageUrlPlaceholder: "Chọn tệp hình ảnh",
     uploadFormLabel: "Thêm hình ảnh từ thiết bị",
@@ -167,7 +163,6 @@ const messages = {
     invalidUrl: "Vui lòng chọn một tệp hình ảnh hợp lệ.",
     httpOnly: "Chỉ hỗ trợ hình ảnh JPEG, PNG, WEBP, GIF và AVIF.",
     imageLoadFailed: "Tải hình ảnh thất bại. Vui lòng kiểm tra tệp và thử lại.",
-
     loadFailed: "Không thể tải hình ảnh.",
     addFailed: "Không thể thêm hình ảnh này.",
     deleteFailed: "Không thể xóa hình ảnh này.",
@@ -186,7 +181,6 @@ const messages = {
     checkingImage: "Đang tải hình ảnh lên...",
     savingImage: "Đang tải lên...",
     addImage: "Tải hình ảnh lên",
-
     deleteImage: (index) => `Xóa hình ảnh ${index}`,
     viewImage: (index) => `Xem hình ảnh ${index}`,
     imageAlt: (index) => `Hình ảnh đã lưu ${index}`,
@@ -210,14 +204,10 @@ function showSuccessToast(locale, messageKey) {
 }
 
 function SignedInLabel({ label, username }) {
-  if (!username) {
-    return label;
-  }
+  if (!username) return label;
 
   const usernameIndex = label.indexOf(username);
-  if (usernameIndex === -1) {
-    return label;
-  }
+  if (usernameIndex === -1) return label;
 
   return (
     <>
@@ -302,11 +292,13 @@ export default function GalleryClient() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [updatingAccount, setUpdatingAccount] = useState(false);
+
   const isGalleryBusy = isSubmitting || deletingId !== null;
   const isMutationBusy = isGalleryBusy || updatingAccount;
   const galleryRefreshFailedRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const t = messages[locale];
+
   const slides = useMemo(
     () =>
       images.map((image, index) => ({
@@ -327,9 +319,12 @@ export default function GalleryClient() {
       try {
         const sessionResponse = await fetch("/api/auth/session");
         if (!sessionResponse.ok) throw new Error("sessionFailed");
+
         const sessionBody = await sessionResponse.json();
+
         if (sessionBody.user) {
           const galleryImages = await fetchGalleryImages();
+
           if (active) {
             setUser(sessionBody.user);
             setImages(galleryImages);
@@ -349,6 +344,7 @@ export default function GalleryClient() {
     }
 
     initializeGallery();
+
     return () => {
       active = false;
     };
@@ -365,14 +361,17 @@ export default function GalleryClient() {
 
     async function refreshGallery() {
       if (document.visibilityState !== "visible" || requestInFlight) return;
+
       requestInFlight = true;
 
       try {
         const latestImages = await fetchGalleryImages();
+
         if (active) {
           setImages((currentImages) =>
             haveSameImages(currentImages, latestImages) ? currentImages : latestImages,
           );
+
           galleryRefreshFailedRef.current = false;
         }
       } catch {
@@ -388,11 +387,13 @@ export default function GalleryClient() {
     const intervalId = window.setInterval(() => {
       void refreshGallery();
     }, 5000);
+
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") void refreshGallery();
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       active = false;
       window.clearInterval(intervalId);
@@ -404,13 +405,27 @@ export default function GalleryClient() {
     try {
       const response = await fetch("/api/auth/session", { method: "POST" });
       if (!response.ok) throw new Error("logoutFailed");
+
       setUser(null);
       setImages([]);
+      setLoadedImageIds(new Set());
       setSelectedFile(null);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+
       setDeleteDialogImageId(null);
       setLightboxIndex(-1);
       setUsernameDialogOpen(false);
       setPasswordDialogOpen(false);
+      setNewUsername("");
+      setAccountPassword("");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setUpdatingAccount(false);
+
       showSuccessToast(locale, "logoutSuccess");
       router.replace("/login");
     } catch {
@@ -434,7 +449,9 @@ export default function GalleryClient() {
   async function changeUsername(event) {
     event.preventDefault();
     if (isMutationBusy) return;
+
     setUpdatingAccount(true);
+
     try {
       const response = await fetch("/api/auth/username", {
         method: "POST",
@@ -444,7 +461,9 @@ export default function GalleryClient() {
           password: accountPassword,
         }),
       });
+
       const body = await response.json().catch(() => null);
+
       if (!response.ok) {
         toast.add({
           title: t.errorTitle,
@@ -453,8 +472,12 @@ export default function GalleryClient() {
         });
         return;
       }
+
       setUser(body.user);
+      setNewUsername("");
+      setAccountPassword("");
       setUsernameDialogOpen(false);
+
       toast.add({ title: t.usernameChanged, type: "success" });
     } catch {
       showErrorToast(locale, "accountUpdateFailed");
@@ -465,6 +488,7 @@ export default function GalleryClient() {
 
   async function changePassword(event) {
     event.preventDefault();
+
     if (newPassword !== confirmPassword) {
       toast.add({
         title: t.errorTitle,
@@ -473,15 +497,20 @@ export default function GalleryClient() {
       });
       return;
     }
+
     if (isMutationBusy) return;
+
     setUpdatingAccount(true);
+
     try {
       const response = await fetch("/api/auth/password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
       });
+
       const body = await response.json().catch(() => null);
+
       if (!response.ok) {
         toast.add({
           title: t.errorTitle,
@@ -490,10 +519,12 @@ export default function GalleryClient() {
         });
         return;
       }
+
       setPasswordDialogOpen(false);
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
+
       toast.add({ title: t.passwordChanged, type: "success" });
     } catch {
       showErrorToast(locale, "accountUpdateFailed");
@@ -542,11 +573,12 @@ export default function GalleryClient() {
 
       setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
+
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
       }
 
-      toast.add({ title: t.imageAdded, type: "success" });
+      showSuccessToast(locale, "imageAdded");
     } catch (error) {
       toast.add({
         title: t.errorTitle,
@@ -560,20 +592,24 @@ export default function GalleryClient() {
 
   async function deleteImage(imageId) {
     if (isMutationBusy) return;
+
     setDeletingId(imageId);
 
     try {
       const response = await fetch(`/api/images/${imageId}`, {
         method: "DELETE",
       });
+
       if (!response.ok) {
         showErrorToast(locale, response.status === 404 ? "imageNotFound" : "deleteFailed");
         return;
       }
 
       setImages((current) => current.filter((image) => image.image_id !== imageId));
+
       setDeleteDialogImageId(null);
       showSuccessToast(locale, "imageDeleted");
+
       try {
         setImages(await fetchGalleryImages());
       } catch {
@@ -616,6 +652,7 @@ export default function GalleryClient() {
                       {t.uploadHeading}
                     </LocaleText>
                   </h1>
+
                   <p
                     id="image-url-description"
                     className="mt-1.5 text-sm leading-5 text-muted-foreground"
@@ -630,6 +667,7 @@ export default function GalleryClient() {
                     </LocaleText>
                   </p>
                 </div>
+
                 {user ? (
                   <DropdownMenu>
                     <DropdownMenuTrigger
@@ -649,6 +687,7 @@ export default function GalleryClient() {
                         </Button>
                       }
                     />
+
                     <DropdownMenuContent align="end" className="min-w-48">
                       <DropdownMenuGroup>
                         <DropdownMenuLabel className="px-2 py-2 font-normal">
@@ -658,16 +697,21 @@ export default function GalleryClient() {
                           />
                         </DropdownMenuLabel>
                       </DropdownMenuGroup>
+
                       <DropdownMenuSeparator />
+
                       <DropdownMenuItem disabled={isMutationBusy} onClick={openUsernameDialog}>
                         <UserRound aria-hidden="true" />
                         {t.changeUsername}
                       </DropdownMenuItem>
+
                       <DropdownMenuItem disabled={isMutationBusy} onClick={openPasswordDialog}>
                         <KeyRound aria-hidden="true" />
                         {t.changePassword}
                       </DropdownMenuItem>
+
                       <DropdownMenuSeparator />
+
                       <DropdownMenuItem disabled={isMutationBusy} onClick={signOut}>
                         <LogOut aria-hidden="true" />
                         {t.signOut}
@@ -710,9 +754,11 @@ export default function GalleryClient() {
                         aria-describedby="image-url-description"
                         onChange={(event) => {
                           const file = event.target.files?.[0] ?? null;
+
                           if (file && file.size > MAX_IMAGE_SIZE) {
                             setSelectedFile(null);
                             event.target.value = "";
+
                             toast.add({
                               title: t.errorTitle,
                               description: t.urlTooLong,
@@ -720,6 +766,7 @@ export default function GalleryClient() {
                             });
                             return;
                           }
+
                           setSelectedFile(file);
                         }}
                         className="cursor-pointer"
@@ -747,6 +794,7 @@ export default function GalleryClient() {
                         ) : (
                           <Plus aria-hidden="true" className="size-4" />
                         )}
+
                         <LocaleText
                           animateLocale={hasChangedLocale}
                           delay={0.08}
@@ -769,6 +817,7 @@ export default function GalleryClient() {
             <h2 id="gallery-heading" className="sr-only">
               {t.galleryHeading}
             </h2>
+
             {loading ? (
               <div
                 aria-label={t.loadingImages}
@@ -856,6 +905,7 @@ export default function GalleryClient() {
                                 }}
                               />
                             </button>
+
                             {user &&
                             image.can_delete &&
                             loadedImageIds.has(`${image.image_id}:${image.image_url}`) ? (
@@ -896,6 +946,7 @@ export default function GalleryClient() {
                 </AnimatePresence>
               </div>
             )}
+
             {lightboxIndex >= 0 && (
               <GalleryLightbox
                 index={lightboxIndex}
@@ -906,10 +957,15 @@ export default function GalleryClient() {
             )}
           </section>
         ) : null}
+
         <Dialog
           onOpenChange={(open) => {
             setUsernameDialogOpen(open);
-            if (!open) setAccountPassword("");
+
+            if (!open) {
+              setNewUsername("");
+              setAccountPassword("");
+            }
           }}
           open={usernameDialogOpen}
         >
@@ -918,11 +974,13 @@ export default function GalleryClient() {
               <DialogTitle>{t.changeUsername}</DialogTitle>
               <DialogDescription>{t.usernameDialogDescription}</DialogDescription>
             </DialogHeader>
+
             <form className="grid gap-3" onSubmit={changeUsername}>
               <div className="grid gap-1.5">
                 <label className="text-xs font-medium" htmlFor="new-username">
                   {t.newUsername}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={isMutationBusy}
@@ -933,10 +991,12 @@ export default function GalleryClient() {
                   onChange={(event) => setNewUsername(event.target.value)}
                 />
               </div>
+
               <div className="grid gap-1.5">
                 <label className="text-xs font-medium" htmlFor="username-current-password">
                   {t.currentPassword}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={isMutationBusy}
@@ -946,10 +1006,12 @@ export default function GalleryClient() {
                   onChange={(event) => setAccountPassword(event.target.value)}
                 />
               </div>
+
               <DialogFooter>
                 <DialogClose render={<Button disabled={isMutationBusy} variant="outline" />}>
                   {t.cancelDelete}
                 </DialogClose>
+
                 <Button
                   disabled={isMutationBusy || newUsername.trim().length < 3 || !accountPassword}
                   type="submit"
@@ -963,9 +1025,11 @@ export default function GalleryClient() {
             </form>
           </DialogContent>
         </Dialog>
+
         <Dialog
           onOpenChange={(open) => {
             setPasswordDialogOpen(open);
+
             if (!open) {
               setCurrentPassword("");
               setNewPassword("");
@@ -979,11 +1043,13 @@ export default function GalleryClient() {
               <DialogTitle>{t.changePassword}</DialogTitle>
               <DialogDescription>{t.passwordDialogDescription}</DialogDescription>
             </DialogHeader>
+
             <form className="grid gap-3" onSubmit={changePassword}>
               <div className="grid gap-1.5">
                 <label className="text-xs font-medium" htmlFor="account-current-password">
                   {t.currentPassword}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={isMutationBusy}
@@ -993,10 +1059,12 @@ export default function GalleryClient() {
                   onChange={(event) => setCurrentPassword(event.target.value)}
                 />
               </div>
+
               <div className="grid gap-1.5">
                 <label className="text-xs font-medium" htmlFor="account-new-password">
                   {t.newPassword}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={isMutationBusy}
@@ -1007,10 +1075,12 @@ export default function GalleryClient() {
                   onChange={(event) => setNewPassword(event.target.value)}
                 />
               </div>
+
               <div className="grid gap-1.5">
                 <label className="text-xs font-medium" htmlFor="account-confirm-password">
                   {t.confirmPassword}
                 </label>
+
                 <Input
                   autoComplete="off"
                   disabled={isMutationBusy}
@@ -1021,10 +1091,12 @@ export default function GalleryClient() {
                   onChange={(event) => setConfirmPassword(event.target.value)}
                 />
               </div>
+
               <DialogFooter>
                 <DialogClose render={<Button disabled={isMutationBusy} variant="outline" />}>
                   {t.cancelDelete}
                 </DialogClose>
+
                 <Button
                   disabled={
                     isMutationBusy ||
@@ -1043,6 +1115,7 @@ export default function GalleryClient() {
             </form>
           </DialogContent>
         </Dialog>
+
         <Dialog
           onOpenChange={(open) => {
             if (!open && deletingId !== null) return;
@@ -1055,10 +1128,12 @@ export default function GalleryClient() {
               <DialogTitle>{t.deleteDialogTitle}</DialogTitle>
               <DialogDescription>{t.deleteDialogDescription}</DialogDescription>
             </DialogHeader>
+
             <DialogFooter>
               <DialogClose render={<Button disabled={deletingId !== null} variant="outline" />}>
                 {t.cancelDelete}
               </DialogClose>
+
               <Button
                 disabled={isMutationBusy || !deleteDialogImageId}
                 onClick={confirmDeleteImage}

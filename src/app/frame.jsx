@@ -156,25 +156,7 @@ export default function SiteShell({ children, initialLocale }) {
             <Copyright size={12} />
             {moment().year()}
           </span>
-          <a
-            className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            href="https://github.com/itsldqs2103"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            @itsldqs2103
-          </a>
-          <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
-            ·
-          </span>
-          <a
-            className="font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            href="https://nextjs.org"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Next.js
-          </a>
+          <span className="font-medium text-foreground/80">GalleryNext</span>
           <span aria-hidden="true" className="mx-1 text-muted-foreground/50">
             ·
           </span>

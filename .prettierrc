@@ -1,8 +1,14 @@
 {
   "semi": true,
   "singleQuote": false,
+  "jsxSingleQuote": false,
   "trailingComma": "all",
   "tabWidth": 2,
+  "useTabs": false,
   "printWidth": 100,
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "arrowParens": "always",
+  "proseWrap": "preserve"
 }

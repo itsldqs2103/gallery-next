@@ -56,6 +56,7 @@ async function LocaleContent({ children }) {
           color="#fafafa"
           showSpinner={false}
           crawl
+          initialPosition={0}
           shadow="0 0 10px #fafafa, 0 0 5px #fafafa"
         />
         <SiteShell initialLocale={locale}>{children}</SiteShell>

@@ -16,7 +16,15 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "https://uoj9rhvpju605auv.public.blob.vercel-storage.com",
+        pathname: "/**",
+      },
+    ],
+  },
   async headers() {
     return [
       {

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer";
@@ -249,7 +250,7 @@ function LocaleText({ animateLocale, children, delay = 0, locale, reduceMotion }
   );
 }
 
-function LazyGalleryImage({ alt, onLoad, onError, reduceMotion, src }) {
+function LazyGalleryImage({ alt, reduceMotion, src }) {
   const { ref, inView } = useInView({
     fallbackInView: true,
     rootMargin: "250px",
@@ -259,16 +260,13 @@ function LazyGalleryImage({ alt, onLoad, onError, reduceMotion, src }) {
   return (
     <div className="h-full w-full" ref={ref}>
       {inView ? (
-        <motion.img
-          alt={alt}
-          aria-label={alt}
-          className="block h-full w-full object-cover"
-          onLoad={onLoad}
-          onError={onError}
-          src={src}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+        <motion.div
           whileHover={reduceMotion ? undefined : { scale: 1.04 }}
-        />
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="relative h-full w-full"
+        >
+          <Image src={src} alt={alt} fill={true} className="object-cover" />
+        </motion.div>
       ) : null}
     </div>
   );

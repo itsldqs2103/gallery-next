@@ -265,7 +265,7 @@ function LazyGalleryImage({ alt, reduceMotion, src }) {
           transition={{ duration: 0.35, ease: "easeOut" }}
           className="relative h-full w-full"
         >
-          <Image src={src} alt={alt} fill={true} className="object-cover" />
+          <Image src={src} alt={alt} fill={true} className="object-cover" quality={1} />
         </motion.div>
       ) : null}
     </div>

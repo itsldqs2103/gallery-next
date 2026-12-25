@@ -8,6 +8,8 @@ import Lightbox, {
   useLoseFocus,
   useNavigationState,
 } from "yet-another-react-lightbox";
+import Download from "yet-another-react-lightbox/plugins/download";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 
 import { Button } from "@/components/ui/button";
 
@@ -82,6 +84,22 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
         view: ({ index: nextIndex }) => onView(nextIndex),
       }}
       open={index >= 0}
+      plugins={[Zoom, Download]}
+      zoom={{
+        maxZoomPixelRatio: 5,
+        zoomInMultiplier: 2,
+        doubleClickDelay: 300,
+        doubleClickMaxStops: 2,
+        scrollToZoom: true,
+      }}
+      download={{
+        download: ({ slide }) => {
+          const link = document.createElement("a");
+          link.href = slide.downloadUrl || slide.src;
+          link.download = slide.downloadFilename || slide.alt || "image";
+          link.click();
+        },
+      }}
       render={{
         buttonPrev: () => (
           <LightboxNavigationButton

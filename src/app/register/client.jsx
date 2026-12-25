@@ -257,6 +257,7 @@ export default function RegisterClient() {
               <p className="text-center text-xs text-muted-foreground">
                 {t.alreadyAccount}{" "}
                 <Link
+                  prefetch={false}
                   aria-disabled={creatingAccount}
                   className={`font-medium text-primary underline-offset-4 hover:underline ${
                     creatingAccount ? "pointer-events-none opacity-50" : ""

@@ -1,10 +1,13 @@
-import { Suspense } from "react";
-import { cookies } from "next/headers";
-import { Manrope } from "next/font/google";
-import { localeCookieName, parseLocale } from "@/lib/locale";
-import SiteShell from "./frame";
 import "./globals.css";
 import "yet-another-react-lightbox/styles.css";
+
+import { Manrope } from "next/font/google";
+import { cookies } from "next/headers";
+import { Suspense } from "react";
+
+import { localeCookieName, parseLocale } from "@/lib/locale";
+
+import SiteShell from "./frame";
 
 const manRope = Manrope({
   variable: "--font-manrope",

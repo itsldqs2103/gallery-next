@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
-import { createUser, getUserByUsername } from "@/lib/db";
+
 import { hashPassword, issueSession, sessionCookieName, sessionDurationSeconds } from "@/lib/auth";
+import { createUser, getUserByUsername } from "@/lib/db";
 
 export async function POST(request) {
   let body;

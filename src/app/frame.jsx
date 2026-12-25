@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
 import { ChevronDown, Copyright } from "lucide-react";
-import { parseLocale } from "@/lib/locale";
+import moment from "moment";
+import { createContext, useContext, useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast, Toaster } from "@/components/ui/toast";
-import moment from "moment";
+import { parseLocale } from "@/lib/locale";
 
 const localeFlags = { en: "us", vi: "vn" };
 const messages = {

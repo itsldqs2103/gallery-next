@@ -1,5 +1,5 @@
-import { deleteImage } from "@/lib/db";
 import { getAuthenticatedUser } from "@/lib/auth";
+import { deleteImage } from "@/lib/db";
 
 export async function DELETE(_request, context) {
   try {

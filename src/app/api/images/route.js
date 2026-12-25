@@ -1,5 +1,5 @@
-import { addImage, getImages } from "@/lib/db";
 import { getAuthenticatedUser } from "@/lib/auth";
+import { addImage, getImages } from "@/lib/db";
 
 export async function GET() {
   try {

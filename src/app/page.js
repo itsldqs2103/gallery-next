@@ -1,8 +1,10 @@
-import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { getAuthenticatedUser } from "@/lib/auth";
-import GalleryClient from "./client";
+import { Suspense } from "react";
+
 import Loading from "@/components/loading";
+import { getAuthenticatedUser } from "@/lib/auth";
+
+import GalleryClient from "./client";
 
 async function HomeContent() {
   const user = await getAuthenticatedUser();

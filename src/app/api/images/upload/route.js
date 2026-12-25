@@ -1,5 +1,6 @@
 import { handleUpload } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
+
 import { getAuthenticatedUser } from "@/lib/auth";
 
 export async function POST(request) {

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+
 import { localeCookieName, parseLocale } from "@/lib/locale";
 
 export async function GET() {

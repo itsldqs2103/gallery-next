@@ -4,12 +4,12 @@ import "yet-another-react-lightbox/styles.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Manrope } from "next/font/google";
 import { cookies } from "next/headers";
-import { AppProgressBar } from "next-nprogress-bar";
 import { Suspense } from "react";
 
 import { localeCookieName, parseLocale } from "@/lib/locale";
 
 import SiteShell from "./frame";
+import Providers from "./providers";
 
 const manRope = Manrope({
   variable: "--font-manrope",
@@ -52,13 +52,9 @@ async function LocaleContent({ children }) {
   return (
     <html lang={locale} className={`dark ${manRope.variable}`}>
       <body>
-        <AppProgressBar
-          height="3px"
-          color="#FAFAFA"
-          options={{ showSpinner: false }}
-          shallowRouting
-        />
-        <SiteShell initialLocale={locale}>{children}</SiteShell>
+        <Providers>
+          <SiteShell initialLocale={locale}>{children}</SiteShell>
+        </Providers>
         <SpeedInsights />
       </body>
     </html>

@@ -24,6 +24,7 @@
     "moment": "^2.31.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
+    "next-nprogress-bar": "^2.4.7",
     "postcss": "^8.5.35",
     "react": "19.3.1",
     "react-dom": "19.3.1",

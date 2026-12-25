@@ -855,7 +855,7 @@ export default function GalleryClient() {
                             <button
                               aria-haspopup="dialog"
                               aria-label={t.viewImage(index + 1)}
-                              className="block h-full w-full cursor-zoom-in border-0 bg-transparent p-0 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                              className="block h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                               onClick={() => setLightboxIndex(index)}
                               type="button"
                             >

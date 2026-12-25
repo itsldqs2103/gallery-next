@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect } from "react";
 import Lightbox from "yet-another-react-lightbox";
+import Counter from "yet-another-react-lightbox/plugins/counter";
 import Download from "yet-another-react-lightbox/plugins/download";
 import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
 import Share from "yet-another-react-lightbox/plugins/share";
@@ -56,7 +57,11 @@ export default function GalleryLightbox({ index, onClose, onView, slides }) {
       on={{
         view: ({ index: nextIndex }) => onView(nextIndex),
       }}
-      plugins={[Download, Fullscreen, Share, Zoom]}
+      controller={{
+        closeOnBackdropClick: true,
+      }}
+      counter={{ container: { style: { top: 0, bottom: "unset" } } }}
+      plugins={[Download, Fullscreen, Share, Zoom, Counter]}
     />
   );
 }

@@ -263,7 +263,6 @@ function LazyGalleryImage({ alt, onLoad, onError, reduceMotion, src }) {
           alt={alt}
           aria-label={alt}
           className="block h-full w-full object-cover"
-          decoding="async"
           onLoad={onLoad}
           onError={onError}
           src={src}

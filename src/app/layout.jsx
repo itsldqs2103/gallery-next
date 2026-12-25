@@ -4,6 +4,7 @@ import "yet-another-react-lightbox/styles.css";
 import { Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import { Suspense } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { localeCookieName, parseLocale } from "@/lib/locale";
 
@@ -51,6 +52,7 @@ async function LocaleContent({ children }) {
     <html lang={locale} className={`dark ${manRope.variable}`}>
       <body>
         <SiteShell initialLocale={locale}>{children}</SiteShell>
+        <SpeedInsights />
       </body>
     </html>
   );

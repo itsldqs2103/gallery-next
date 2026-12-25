@@ -132,3 +132,8 @@
     @apply min-h-screen bg-background text-foreground m-0;
   }
 }
+
+.yarl__root {
+  --yarl__color_backdrop: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+}

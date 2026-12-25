@@ -85,16 +85,12 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
       }}
       open={index >= 0}
       plugins={[Zoom, Download]}
-      animation={{
-        zoom: 500,
-      }}
       zoom={{
         maxZoomPixelRatio: 5,
         zoomInMultiplier: 2,
         doubleClickDelay: 300,
         doubleClickMaxStops: 2,
         scrollToZoom: true,
-        wheelZoomDistanceFactor: 100,
       }}
       download={{
         download: async ({ slide, saveAs }) => {
@@ -107,11 +103,9 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
 
             const blob = await response.blob();
 
-            const extension = blob.type.split("/")[1]?.split(";")[0] || "jpg";
-
             const filename = slide.alt?.trim()
-              ? `${slide.alt.replace(/[<>:"/\\|?*]/g, "_")}.${extension}`
-              : `image.${extension}`;
+              ? `${slide.alt.replace(/[<>:"/\\|?*]/g, "_")}.jpg`
+              : "image.jpg";
 
             saveAs(blob, filename);
           } catch (error) {
@@ -127,9 +121,11 @@ export default function GalleryLightbox({ index, labels, onClose, onView, slides
             label={labels.Previous}
           />
         ),
+
         buttonNext: () => (
           <LightboxNavigationButton direction="next" key="lightbox-next" label={labels.Next} />
         ),
+
         buttonClose: () => <LightboxCloseButton key="lightbox-close" label={labels.Close} />,
       }}
       slides={slides}

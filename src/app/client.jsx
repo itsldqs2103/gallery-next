@@ -520,8 +520,6 @@ export default function GalleryClient() {
         handleUploadUrl: "/api/images/upload",
       });
 
-      console.log("Blob uploaded:", blob.url);
-
       const response = await fetch("/api/images", {
         method: "POST",
         headers: {
@@ -538,8 +536,6 @@ export default function GalleryClient() {
         throw new Error(result.error || "Failed to save image");
       }
 
-      console.log("Image saved:", result.image);
-
       setImages((previous) => [result.image, ...previous]);
       setSelectedFile(null);
       if (fileInputRef.current) {
@@ -548,7 +544,6 @@ export default function GalleryClient() {
 
       toast.add({ title: t.imageAdded, type: "success" });
     } catch (error) {
-      console.error("Image upload error:", error);
       toast.add({
         title: t.errorTitle,
         description: error.message || t.imageLoadFailed,

@@ -38,7 +38,6 @@ function LightboxActionButton({ action, label, icon, disabled = false }) {
     <Button
       type="button"
       aria-label={label}
-      title={label}
       className={`yarl__button ${
         action === "previous"
           ? "yarl__navigation_prev"

@@ -1,0 +1,23 @@
+export default function manifest() {
+  return {
+    name: "GalleryNext",
+    short_name: "GalleryNext",
+    description: "A simple gallery for adding, browsing, and managing your images",
+    start_url: "/",
+    display: "standalone",
+    background_color: "#090909",
+    theme_color: "#FAFAFA",
+    icons: [
+      {
+        src: "/icon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/icon-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+  };
+}

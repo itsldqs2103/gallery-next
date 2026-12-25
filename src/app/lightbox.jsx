@@ -59,6 +59,8 @@ export default function GalleryLightbox({ index, onClose, onView, slides }) {
       }}
       controller={{
         closeOnBackdropClick: true,
+        closeOnEscape: true,
+        disableSwipeNavigation: true,
       }}
       counter={{ container: { style: { top: 0, bottom: "unset" } } }}
       plugins={[Download, Fullscreen, Share, Zoom, Counter]}

@@ -56,7 +56,10 @@ async function fetchGalleryImages() {
 
   const body = await response.json();
   if (!Array.isArray(body.images)) throw new Error("loadFailed");
-  return body.images;
+
+  return [...body.images].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
 }
 
 function haveSameImages(currentImages, nextImages) {
